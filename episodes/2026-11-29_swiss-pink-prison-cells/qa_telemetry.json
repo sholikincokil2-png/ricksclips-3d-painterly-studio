@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "gatesChecked": 15,
+  "failures": [],
+  "frameRange": [
+    1,
+    1739
+  ],
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "engine": "CYCLES",
+  "device": "GPU",
+  "cameraXRange": [
+    -0.78,
+    28.12
+  ],
+  "totalCamTravelM": 85.94,
+  "lensRangeMm": 22.0,
+  "max3fStepM": 1.167,
+  "min1sTravelM": 0.004,
+  "cameraMaxJerk": 0.1551,
+  "earlyFaceHookOk": true,
+  "glareThreshold": 2.4,
+  "unpackedImages": [],
+  "vseAudioStrips": 1,
+  "staticCharacters": [],
+  "frozenFaces": [],
+  "faceSwitchesByChar": {
+    "warden": {
+      "distinct": 11,
+      "switches": 99
+    },
+    "inmate": {
+      "distinct": 9,
+      "switches": 42
+    },
+    "researcher": {
+      "distinct": 10,
+      "switches": 66
+    }
+  },
+  "talkFramesSampled": 436,
+  "cameraWallCollisions": [],
+  "blockedLights": [],
+  "badSolidifyScales": [],
+  "eeveeOnlyNodes": [],
+  "characterFurnitureCollisions": [],
+  "offscreenAnchors": [],
+  "frustumChecks": {
+    "sc01_warden_hook": {
+      "ndc": [
+        0.59,
+        0.496,
+        3.32
+      ],
+      "inFrustum": true
+    },
+    "sc02_spec_note": {
+      "ndc": [
+        0.5,
+        0.5,
+        2.68
+      ],
+      "inFrustum": true
+    },
+    "sc03_inmate_mock": {
+      "ndc": [
+        0.5,
+        0.522,
+        2.56
+      ],
+      "inFrustum": true
+    },
+    "sc04_warden_watch": {
+      "ndc": [
+        0.26,
+        0.542,
+        2.54
+      ],
+      "inFrustum": true
+    },
+    "sc05_swiss_map": {
+      "ndc": [
+        0.501,
+        0.5,
+        4.22
+      ],
+      "inFrustum": true
+    },
+    "sc06_stamp_hit": {
+      "ndc": [
+        0.167,
+        0.516,
+        2.84
+      ],
+      "inFrustum": true
+    },
+    "sc07_basel_desk": {
+      "ndc": [
+        0.434,
+        0.322,
+        2.06
+      ],
+      "inFrustum": true
+    },
+    "sc08_researcher_loop": {
+      "ndc": [
+        0.384,
+        0.575,
+        3.07
+      ],
+      "inFrustum": true
+    }
+  }
+}

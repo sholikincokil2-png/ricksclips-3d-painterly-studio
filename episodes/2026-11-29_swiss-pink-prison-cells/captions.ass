@@ -1,0 +1,85 @@
+[Script Info]
+Title: Why Swiss Prisons Painted Cells Pink Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: RicksWord,Arial Black,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,9,3,2,40,40,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.78,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}This Swiss
+Dialogue: 0,0:00:00.78,0:00:01.56,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}prison painted
+Dialogue: 0,0:00:01.56,0:00:02.34,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}its toughest
+Dialogue: 0,0:00:02.34,0:00:03.11,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}cells pink,
+Dialogue: 0,0:00:03.11,0:00:03.89,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}and guards
+Dialogue: 0,0:00:03.89,0:00:04.67,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}swore furious
+Dialogue: 0,0:00:04.67,0:00:05.45,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}inmates calmed
+Dialogue: 0,0:00:05.45,0:00:06.23,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}down in
+Dialogue: 0,0:00:06.23,0:00:07.01,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}fifteen minutes.
+Dialogue: 0,0:00:07.20,0:00:07.98,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}In 2006,
+Dialogue: 0,0:00:07.98,0:00:08.76,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}Zurich's Pfaeffikon
+Dialogue: 0,0:00:08.76,0:00:09.53,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}prison rolled
+Dialogue: 0,0:00:09.53,0:00:10.31,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}out Cool
+Dialogue: 0,0:00:10.31,0:00:11.09,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}Down Pink,
+Dialogue: 0,0:00:11.09,0:00:11.87,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}inspired by
+Dialogue: 0,0:00:11.87,0:00:12.65,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}a 1979
+Dialogue: 0,0:00:12.65,0:00:13.43,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}Seattle Navy
+Dialogue: 0,0:00:13.43,0:00:14.21,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}holding-cell test.
+Dialogue: 0,0:00:14.40,0:00:15.18,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}One furious
+Dialogue: 0,0:00:15.18,0:00:15.95,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}inmate stepped
+Dialogue: 0,0:00:15.95,0:00:16.73,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}inside, glared
+Dialogue: 0,0:00:16.73,0:00:17.51,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}at the
+Dialogue: 0,0:00:17.51,0:00:18.29,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}pastel wall,
+Dialogue: 0,0:00:18.29,0:00:19.07,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}and scoffed,
+Dialogue: 0,0:00:19.07,0:00:19.85,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}'What is
+Dialogue: 0,0:00:19.85,0:00:20.63,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}this, a
+Dialogue: 0,0:00:20.63,0:00:21.41,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}little girl's
+Dialogue: 0,0:00:21.41,0:00:22.18,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}bedroom?'
+Dialogue: 0,0:00:22.56,0:00:23.34,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}The warden
+Dialogue: 0,0:00:23.34,0:00:24.12,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}didn't blink.
+Dialogue: 0,0:00:24.12,0:00:24.90,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}He clicked
+Dialogue: 0,0:00:24.90,0:00:25.68,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}his stopwatch,
+Dialogue: 0,0:00:25.68,0:00:26.46,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}locked the
+Dialogue: 0,0:00:26.46,0:00:27.24,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}steel door,
+Dialogue: 0,0:00:27.24,0:00:28.01,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}and waited.
+Dialogue: 0,0:00:28.20,0:00:28.98,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}The inmate
+Dialogue: 0,0:00:28.98,0:00:29.76,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}rattled the
+Dialogue: 0,0:00:29.76,0:00:30.54,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}bars, then
+Dialogue: 0,0:00:30.54,0:00:31.32,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}fifteen minutes
+Dialogue: 0,0:00:31.32,0:00:32.10,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}later went
+Dialogue: 0,0:00:32.10,0:00:32.88,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}dead silent.
+Dialogue: 0,0:00:32.88,0:00:33.65,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}Soon, ten
+Dialogue: 0,0:00:33.65,0:00:34.43,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}Swiss prisons
+Dialogue: 0,0:00:34.43,0:00:35.21,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}painted thirty
+Dialogue: 0,0:00:35.21,0:00:35.99,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}cells pink.
+Dialogue: 0,0:00:36.18,0:00:37.00,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}Guards called
+Dialogue: 0,0:00:37.00,0:00:37.82,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}it mind
+Dialogue: 0,0:00:37.82,0:00:38.65,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}control—until Swiss
+Dialogue: 0,0:00:38.65,0:00:39.47,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}psychologists ran
+Dialogue: 0,0:00:39.47,0:00:40.29,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}a real
+Dialogue: 0,0:00:40.29,0:00:41.11,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}trial and
+Dialogue: 0,0:00:41.11,0:00:41.93,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}proved the
+Dialogue: 0,0:00:41.93,0:00:42.76,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}pink paint
+Dialogue: 0,0:00:42.76,0:00:43.58,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}did nothing.
+Dialogue: 0,0:00:44.15,0:00:44.96,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}You see,
+Dialogue: 0,0:00:44.96,0:00:45.78,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}their 2014
+Dialogue: 0,0:00:45.78,0:00:46.60,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}study measured
+Dialogue: 0,0:00:46.60,0:00:47.42,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}zero drop
+Dialogue: 0,0:00:47.42,0:00:48.24,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}in aggression.
+Dialogue: 0,0:00:48.24,0:00:49.05,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}Like a
+Dialogue: 0,0:00:49.05,0:00:49.87,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}quiet timeout
+Dialogue: 0,0:00:49.87,0:00:50.69,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}corner, isolation
+Dialogue: 0,0:00:50.69,0:00:51.51,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}cooled inmates
+Dialogue: 0,0:00:51.51,0:00:52.33,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}down—not pink.
+Dialogue: 0,0:00:52.51,0:00:53.29,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}Worse, staring
+Dialogue: 0,0:00:53.29,0:00:54.07,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}at pink
+Dialogue: 0,0:00:54.07,0:00:54.85,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}too long
+Dialogue: 0,0:00:54.85,0:00:55.63,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}actually raised
+Dialogue: 0,0:00:55.63,0:00:56.41,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}irritation—which makes
+Dialogue: 0,0:00:56.41,0:00:57.19,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}it hilarious
+Dialogue: 0,0:00:57.19,0:00:57.97,RicksWord,,0,0,0,,{\fscx108\fscy108\t(0,60,\fscx100\fscy100)}that...

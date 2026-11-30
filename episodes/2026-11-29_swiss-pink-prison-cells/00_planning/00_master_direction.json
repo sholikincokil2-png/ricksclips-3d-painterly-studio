@@ -1,0 +1,618 @@
+{
+  "schemaVersion": "1.0",
+  "leaderAgent": "00-leader-director",
+  "episodeSlug": "2026-11-29_swiss-pink-prison-cells",
+  "topic": "Why Swiss Prisons Painted Cells Pink",
+  "status": "gate1_locked",
+  "continuityBible": {
+    "aspect": "1080x1920",
+    "fps": 30,
+    "inkOutlineHex": "#1A1416",
+    "coolDownPinkHex": "#F2B6C6",
+    "bakerMillerPinkHex": "#FF91AF",
+    "cameraRule": "Zero hard cuts; continuous open-front glides across ZoneA (X=0) -> ZoneB (X=14) -> ZoneC (X=28) with AUTO_CLAMPED Bezier; warden face visible <= f.60",
+    "antiStatueRule": "Every actor in every scene has concrete physical 6-part action + subtle 0.006m idle breathing + auto-blinks excluding +/-10f around heroNounFrame"
+  },
+  "castBible": [
+    {
+      "id": "warden",
+      "role": "Swiss prison warden (Hero) convinced Cool Down Pink calms inmates",
+      "spec": {
+        "torso_hex": "#233C64",
+        "rim_hex": "#98C8FF",
+        "headgear": "police_cap",
+        "hat_hex": "#1B2E4E",
+        "hair_hex": "#3B2418",
+        "accent_hex": "#D8AA3C",
+        "accessories": [
+          "belt",
+          "buckle",
+          "badge"
+        ],
+        "mustache": "cop",
+        "default_face": "focused"
+      }
+    },
+    {
+      "id": "inmate",
+      "role": "Tough skeptical inmate (Doubter) mocking and reacting to the pink holding cell",
+      "spec": {
+        "torso_hex": "#C85A28",
+        "rim_hex": "#FFD0B8",
+        "headgear": "none",
+        "hat_hex": "#2C3E50",
+        "hair_hex": "#2A1F1A",
+        "accessories": [
+          "belt"
+        ],
+        "mustache": "none",
+        "default_face": "angry"
+      }
+    },
+    {
+      "id": "researcher",
+      "role": "Swiss psychologist (Basel 2014 study lead) debunking the pink-paint myth",
+      "spec": {
+        "torso_hex": "#DCE2EA",
+        "rim_hex": "#FFFFFF",
+        "headgear": "hair_swoosh",
+        "hair_hex": "#4A2E1E",
+        "accessories": [
+          "tie"
+        ],
+        "tie_hex": "#8E2836",
+        "mustache": "none",
+        "default_face": "deadpan"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "beatId": "B01_HOOK",
+      "zone": "ZoneA",
+      "frameRange": [
+        1,
+        171
+      ],
+      "heroNounFrame": 68,
+      "sceneSummary": "This Swiss prison painted its toughest cells pink, and guards swore furious inmates calmed down in fifteen minutes.",
+      "lightingMood": "cool_moody_luma_84",
+      "actorCount": 1,
+      "actors": [
+        {
+          "id": "warden",
+          "location": [
+            -0.35,
+            1.55,
+            0.0
+          ],
+          "facing": "wall_3_4_camera",
+          "outfit": "Navy Swiss warden uniform (#233C64) with gold badge, dark belt & brass buckle",
+          "headgear": "police_cap",
+          "accessories": [
+            "belt",
+            "buckle",
+            "badge"
+          ],
+          "heldProp": "Long-handle paint roller dripping pastel Cool Down Pink (#F2B6C6)",
+          "activity": "Actively rolling long vertical pink stripes over gray brick wall with rhythmic arm strokes and head glances toward camera (face visible <= f.24)",
+          "expression": "focused"
+        }
+      ],
+      "surroundingAssets": {
+        "foreground": [
+          "Canvas paint drop cloth with wet pink splatters",
+          "Paint roller tray filled with glossy Cool Down Pink (#F2B6C6)",
+          "Near steel bedpost framing lower-left corner"
+        ],
+        "midground": [
+          "Half-painted brick holding cell wall transitioning from slate gray (#5A636E) to Cool Down Pink (#F2B6C6)",
+          "Labeled metal paint can ('COOL DOWN PINK - CH') on wooden stool",
+          "Metal cell cot with folded gray wool blanket"
+        ],
+        "background": [
+          "Rear concrete-brick wall with physical barred window cutout + unobstructed cool daylight GoboSpot stripes",
+          "Pinned paper spec sheet ('2006 PFAEFFIKON / 1979 SEATTLE P-618') taped to wall",
+          "Wall-mounted analog prison clock showing 15-minute red wedge"
+        ],
+        "heroTextures": [
+          "brick_gray_to_pink_seam.png (PIL brick mortar + fresh pink paint roller band)",
+          "can_cool_down_pink.png (crisp Swiss cross + 'COOL DOWN PINK' label)",
+          "note_1979_2006_spec.png (taped paper spec sheet with P-618 swatch & dates)"
+        ]
+      },
+      "cameraDirection": "Establishing 28mm crane-down from barred high window into medium hero shot (f/4.2); warden face visible by f.24",
+      "sfxCue": "Wet paint roller squish + metallic bucket clink at f.12; soft prison cell echo"
+    },
+    {
+      "sceneId": "SC02",
+      "beatId": "B02_CONTEXT",
+      "zone": "ZoneA",
+      "frameRange": [
+        172,
+        341
+      ],
+      "heroNounFrame": 239,
+      "sceneSummary": "In 2006, Zurich's Pfaeffikon prison rolled out Cool Down Pink, inspired by a 1979 Seattle Navy holding-cell test.",
+      "lightingMood": "cool_moody_luma_84",
+      "actorCount": 1,
+      "actors": [
+        {
+          "id": "warden",
+          "location": [
+            0.55,
+            1.65,
+            0.0
+          ],
+          "facing": "side_wall_placard",
+          "outfit": "Navy Swiss warden uniform (#233C64) with gold badge, dark belt & brass buckle",
+          "headgear": "police_cap",
+          "accessories": [
+            "belt",
+            "buckle",
+            "badge"
+          ],
+          "heldProp": "Labeled 'COOL DOWN PINK' metal paint can",
+          "activity": "Lifting paint can to match swatch against pinned 2006 Pfaeffikon / 1979 Seattle P-618 spec sheet on cell wall, tapping swatch twice",
+          "expression": "smug"
+        }
+      ],
+      "surroundingAssets": {
+        "foreground": [
+          "Canvas paint drop cloth with wet pink splatters",
+          "Paint roller tray filled with glossy Cool Down Pink (#F2B6C6)",
+          "Near steel bedpost framing lower-left corner"
+        ],
+        "midground": [
+          "Half-painted brick holding cell wall transitioning from slate gray (#5A636E) to Cool Down Pink (#F2B6C6)",
+          "Labeled metal paint can ('COOL DOWN PINK - CH') on wooden stool",
+          "Metal cell cot with folded gray wool blanket"
+        ],
+        "background": [
+          "Rear concrete-brick wall with physical barred window cutout + unobstructed cool daylight GoboSpot stripes",
+          "Pinned paper spec sheet ('2006 PFAEFFIKON / 1979 SEATTLE P-618') taped to wall",
+          "Wall-mounted analog prison clock showing 15-minute red wedge"
+        ],
+        "heroTextures": [
+          "brick_gray_to_pink_seam.png (PIL brick mortar + fresh pink paint roller band)",
+          "can_cool_down_pink.png (crisp Swiss cross + 'COOL DOWN PINK' label)",
+          "note_1979_2006_spec.png (taped paper spec sheet with P-618 swatch & dates)"
+        ]
+      },
+      "cameraDirection": "Smooth 22f lateral glide (32mm, f/2.8) onto pinned Cool Down Pink swatch card & 1979 Seattle spec clipboard on cell wall",
+      "sfxCue": "Crisp paper pin-snap + paint can lid pop (-6 dB)"
+    },
+    {
+      "sceneId": "SC03",
+      "beatId": "B03_MOCKERY",
+      "zone": "ZoneA",
+      "frameRange": [
+        342,
+        535
+      ],
+      "heroNounFrame": 520,
+      "sceneSummary": "One furious inmate stepped inside, glared at the pastel wall, and scoffed, 'What is this, a little girl's bedroom?'",
+      "lightingMood": "cool_moody_luma_84",
+      "actorCount": 2,
+      "actors": [
+        {
+          "id": "inmate",
+          "location": [
+            -1.25,
+            1.45,
+            0.0
+          ],
+          "facing": "into_cell_camera",
+          "outfit": "Burnt-orange detention jumpsuit (#C85A28) with dark utility belt",
+          "headgear": "none",
+          "accessories": [
+            "belt"
+          ],
+          "heldProp": "None (hands gesturing wide toward pink cell walls)",
+          "activity": "Stomping across threshold into pink cell, throwing both arms out in disbelief, leaning forward and sneering at pastel bunk",
+          "expression": "smug"
+        },
+        {
+          "id": "warden",
+          "location": [
+            0.75,
+            1.85,
+            0.0
+          ],
+          "facing": "toward_inmate",
+          "outfit": "Navy Swiss warden uniform (#233C64) with gold badge, dark belt & brass buckle",
+          "headgear": "police_cap",
+          "accessories": [
+            "belt",
+            "buckle",
+            "badge"
+          ],
+          "heldProp": "Paint roller resting against hip",
+          "activity": "Standing arms-akimbo watching inmate with steady breathing and slow eyebrow lift",
+          "expression": "deadpan"
+        }
+      ],
+      "surroundingAssets": {
+        "foreground": [
+          "Canvas paint drop cloth with wet pink splatters",
+          "Paint roller tray filled with glossy Cool Down Pink (#F2B6C6)",
+          "Near steel bedpost framing lower-left corner"
+        ],
+        "midground": [
+          "Half-painted brick holding cell wall transitioning from slate gray (#5A636E) to Cool Down Pink (#F2B6C6)",
+          "Labeled metal paint can ('COOL DOWN PINK - CH') on wooden stool",
+          "Metal cell cot with folded gray wool blanket"
+        ],
+        "background": [
+          "Rear concrete-brick wall with physical barred window cutout + unobstructed cool daylight GoboSpot stripes",
+          "Pinned paper spec sheet ('2006 PFAEFFIKON / 1979 SEATTLE P-618') taped to wall",
+          "Wall-mounted analog prison clock showing 15-minute red wedge"
+        ],
+        "heroTextures": [
+          "brick_gray_to_pink_seam.png (PIL brick mortar + fresh pink paint roller band)",
+          "can_cool_down_pink.png (crisp Swiss cross + 'COOL DOWN PINK' label)",
+          "note_1979_2006_spec.png (taped paper spec sheet with P-618 swatch & dates)"
+        ]
+      },
+      "cameraDirection": "Whip-glide pan (18f, 30mm, f/3.2) to doorway framing inmate stepping in and pointing mockingly at pink bunk",
+      "sfxCue": "Heavy boot stomp + ironic scoff chuckle + fabric whoosh"
+    },
+    {
+      "sceneId": "SC04",
+      "beatId": "B04_HERO_REPLY",
+      "zone": "ZoneB",
+      "frameRange": [
+        536,
+        669
+      ],
+      "heroNounFrame": 603,
+      "sceneSummary": "The warden didn't blink. He clicked his stopwatch, locked the steel door, and waited.",
+      "lightingMood": "warm_indoor_luma_114",
+      "actorCount": 2,
+      "actors": [
+        {
+          "id": "warden",
+          "location": [
+            13.2,
+            1.5,
+            0.0
+          ],
+          "facing": "camera_3_4",
+          "outfit": "Navy Swiss warden uniform (#233C64) with gold badge, dark belt & brass buckle",
+          "headgear": "police_cap",
+          "accessories": [
+            "belt",
+            "buckle",
+            "badge"
+          ],
+          "heldProp": "Oversized silver mechanical stopwatch",
+          "activity": "Pulling sliding steel cell door shut with left arm, raising stopwatch into foreground and thumb-clicking start button exactly on heroNounFrame",
+          "expression": "focused"
+        },
+        {
+          "id": "inmate",
+          "location": [
+            14.65,
+            2.35,
+            0.0
+          ],
+          "facing": "through_bars_camera",
+          "outfit": "Burnt-orange detention jumpsuit (#C85A28) with dark utility belt",
+          "headgear": "none",
+          "accessories": [
+            "belt"
+          ],
+          "heldProp": "Gripping steel cell door bars",
+          "activity": "Lunging up behind sliding bars and shouting silently as door locks",
+          "expression": "angry"
+        }
+      ],
+      "surroundingAssets": {
+        "foreground": [
+          "Sliding steel detention cell bars framing open-front corridor",
+          "Oversized silver stopwatch prop with crisp 15-MIN tick face"
+        ],
+        "midground": [
+          "Fully painted pastel Cool Down Pink holding cell interior visible through bars",
+          "Warden's wooden clipboard ('PINK = CALM' -> stamped '0% EFFECT')",
+          "Corkboard with Swiss outline map & 10+ pink pushpin clusters ('30 CELLS')"
+        ],
+        "background": [
+          "Warm sunlit institutional plaster corridor wall with physical tall window cutout + warm afternoon GoboSpot",
+          "Corridor placard ('ZURICH CORRECTIONS \u2014 UNIT 4')",
+          "Stacked extra pink paint cans along skirting board"
+        ],
+        "heroTextures": [
+          "swiss_map_pink_cells.png (PIL crisp Swiss map graphic + '10 PRISONS / 30 CELLS')",
+          "clipboard_0_percent_stamp.png (PIL chart + bold red '0% EFFECT' overlay)",
+          "sign_zurich_unit4.png (enamel corridor placard)"
+        ]
+      },
+      "cameraDirection": "Zero-cut pass-through glide (26f, 28mm, f/3.5) out of Zone A doorway into sunlit Zone B observation corridor",
+      "sfxCue": "Heavy iron door slam + crisp mechanical stopwatch click (-5 dB)"
+    },
+    {
+      "sceneId": "SC05",
+      "beatId": "B05_ESCALATION",
+      "zone": "ZoneB",
+      "frameRange": [
+        670,
+        858
+      ],
+      "heroNounFrame": 829,
+      "sceneSummary": "The inmate rattled the bars, then fifteen minutes later went dead silent. Soon, ten Swiss prisons painted thirty cells pink.",
+      "lightingMood": "warm_indoor_luma_114",
+      "actorCount": 2,
+      "actors": [
+        {
+          "id": "inmate",
+          "location": [
+            14.55,
+            2.25,
+            0.0
+          ],
+          "facing": "bars_then_cot",
+          "outfit": "Burnt-orange detention jumpsuit (#C85A28) with dark utility belt",
+          "headgear": "none",
+          "accessories": [
+            "belt"
+          ],
+          "heldProp": "Cell bars then seated on pink steel bunk",
+          "activity": "Rapidly rattling steel bars (grit face), then abruptly deflating and slumping motionless-except-breathing onto pink cot with blank deadpan stare",
+          "expression": "grit"
+        },
+        {
+          "id": "warden",
+          "location": [
+            12.85,
+            1.65,
+            0.0
+          ],
+          "facing": "swiss_map_wall",
+          "outfit": "Navy Swiss warden uniform (#233C64) with gold badge, dark belt & brass buckle",
+          "headgear": "police_cap",
+          "accessories": [
+            "belt",
+            "buckle",
+            "badge"
+          ],
+          "heldProp": "Cluster of bright pink map pushpins",
+          "activity": "Spinning from stopwatch to corridor wall map of Switzerland, rapidly pinning pink markers across Zurich, Bern, and Geneva",
+          "expression": "happy"
+        }
+      ],
+      "surroundingAssets": {
+        "foreground": [
+          "Sliding steel detention cell bars framing open-front corridor",
+          "Oversized silver stopwatch prop with crisp 15-MIN tick face"
+        ],
+        "midground": [
+          "Fully painted pastel Cool Down Pink holding cell interior visible through bars",
+          "Warden's wooden clipboard ('PINK = CALM' -> stamped '0% EFFECT')",
+          "Corkboard with Swiss outline map & 10+ pink pushpin clusters ('30 CELLS')"
+        ],
+        "background": [
+          "Warm sunlit institutional plaster corridor wall with physical tall window cutout + warm afternoon GoboSpot",
+          "Corridor placard ('ZURICH CORRECTIONS \u2014 UNIT 4')",
+          "Stacked extra pink paint cans along skirting board"
+        ],
+        "heroTextures": [
+          "swiss_map_pink_cells.png (PIL crisp Swiss map graphic + '10 PRISONS / 30 CELLS')",
+          "clipboard_0_percent_stamp.png (PIL chart + bold red '0% EFFECT' overlay)",
+          "sign_zurich_unit4.png (enamel corridor placard)"
+        ]
+      },
+      "cameraDirection": "Creeping push-in (0.32%/f, 34mm, f/3.0) through cell bars as lighting shifts warm, sweeping toward Swiss prison map board",
+      "sfxCue": "Metal bar rattle -> ticking stopwatch acceleration -> map pin triple-pop"
+    },
+    {
+      "sceneId": "SC06",
+      "beatId": "B06_DISASTER",
+      "zone": "ZoneB",
+      "frameRange": [
+        859,
+        1047
+      ],
+      "heroNounFrame": 1027,
+      "sceneSummary": "Guards called it mind control\u2014until Swiss psychologists ran a real trial and proved the pink paint did nothing.",
+      "lightingMood": "warm_indoor_luma_114",
+      "actorCount": 2,
+      "actors": [
+        {
+          "id": "warden",
+          "location": [
+            13.4,
+            1.55,
+            0.0
+          ],
+          "facing": "camera_front",
+          "outfit": "Navy Swiss warden uniform (#233C64) with gold badge, dark belt & brass buckle",
+          "headgear": "police_cap",
+          "accessories": [
+            "belt",
+            "buckle",
+            "badge"
+          ],
+          "heldProp": "Wooden clipboard displaying 'PINK = CALM' chart",
+          "activity": "Proudly thrusting clipboard toward camera, then recoiling backward with jaw-dropped shock as stamp hits",
+          "expression": "shock"
+        },
+        {
+          "id": "researcher",
+          "location": [
+            14.35,
+            1.5,
+            0.0
+          ],
+          "facing": "warden_clipboard",
+          "outfit": "Crisp lab coat (#DCE2EA) over dark slacks with burgundy tie (#8E2836)",
+          "headgear": "hair_swoosh",
+          "accessories": [
+            "tie"
+          ],
+          "heldProp": "Heavy wooden rubber stamp ('0% EFFECT')",
+          "activity": "Stepping swiftly into frame from right and slamming red rubber stamp square onto warden's clipboard right on heroNounFrame",
+          "expression": "deadpan"
+        }
+      ],
+      "surroundingAssets": {
+        "foreground": [
+          "Sliding steel detention cell bars framing open-front corridor",
+          "Oversized silver stopwatch prop with crisp 15-MIN tick face"
+        ],
+        "midground": [
+          "Fully painted pastel Cool Down Pink holding cell interior visible through bars",
+          "Warden's wooden clipboard ('PINK = CALM' -> stamped '0% EFFECT')",
+          "Corkboard with Swiss outline map & 10+ pink pushpin clusters ('30 CELLS')"
+        ],
+        "background": [
+          "Warm sunlit institutional plaster corridor wall with physical tall window cutout + warm afternoon GoboSpot",
+          "Corridor placard ('ZURICH CORRECTIONS \u2014 UNIT 4')",
+          "Stacked extra pink paint cans along skirting board"
+        ],
+        "heroTextures": [
+          "swiss_map_pink_cells.png (PIL crisp Swiss map graphic + '10 PRISONS / 30 CELLS')",
+          "clipboard_0_percent_stamp.png (PIL chart + bold red '0% EFFECT' overlay)",
+          "sign_zurich_unit4.png (enamel corridor placard)"
+        ]
+      },
+      "cameraDirection": "Snap push-in (12f, 26mm, f/2.8) + 4-degree dutch tilt as researcher stamps big red '0% EFFECT' across warden's clipboard",
+      "sfxCue": "Comic stamp thud + vinyl record-scratch halt (-5 dB)"
+    },
+    {
+      "sceneId": "SC07",
+      "beatId": "B07_SCIENCE",
+      "zone": "ZoneC",
+      "frameRange": [
+        1048,
+        1245
+      ],
+      "heroNounFrame": 1195,
+      "sceneSummary": "You see, their 2014 study measured zero drop in aggression. Like a quiet timeout corner, isolation cooled inmates down\u2014not pink.",
+      "lightingMood": "macro_bright_luma_157",
+      "actorCount": 1,
+      "actors": [
+        {
+          "id": "researcher",
+          "location": [
+            28.0,
+            1.75,
+            0.0
+          ],
+          "facing": "overhead_desk_camera",
+          "outfit": "Crisp lab coat (#DCE2EA) over dark slacks with burgundy tie (#8E2836)",
+          "headgear": "hair_swoosh",
+          "accessories": [
+            "tie"
+          ],
+          "heldProp": "Wooden pointer stick & miniature timeout diorama boxes",
+          "activity": "Sliding gray isolation box and pink cell box side-by-side on gridded cutting mat, tapping flat 0% aggression chart on desk LCD",
+          "expression": "focused"
+        }
+      ],
+      "surroundingAssets": {
+        "foreground": [
+          "Teal gridded architect cutting mat across bright macro desk",
+          "Pair of miniature scale boxes: plain gray 'ISOLATION' box vs bright pink 'PINK CELL' box"
+        ],
+        "midground": [
+          "Compact lab LCD monitor displaying '2014 BASEL STUDY: 0% AGGRESSION DROP' bar chart",
+          "Open printed journal folder ('GENSCHOW & NOLL 2014') with taped sticky note",
+          "Brass desk lamp casting crisp warm-white pool over macro props"
+        ],
+        "background": [
+          "Bright lab pegboard & frosted daylight window cutout (visible_shadow=False) with cool-neutral daylight",
+          "Bookshelf with psychology binders and color-wheel swatch fan"
+        ],
+        "heroTextures": [
+          "cutting_mat_grid.png (PIL gridded cutting mat)",
+          "lcd_2014_basel_chart.png (PIL high-contrast LCD bar graph: Gray vs Pink identical bars)",
+          "paper_genschow_2014.png (PIL academic study cover & red 'ISOLATION != PINK' sticky note)"
+        ]
+      },
+      "cameraDirection": "Overhead / macro transition glide (24f, 38mm, f/2.2 shallow DOF) into bright Zone C Basel psychology lab desk",
+      "sfxCue": "Clean chime + crisp diorama box slide + soft lab synth bed"
+    },
+    {
+      "sceneId": "SC08",
+      "beatId": "B08_LOOP",
+      "zone": "ZoneC",
+      "frameRange": [
+        1246,
+        1374
+      ],
+      "heroNounFrame": 1328,
+      "sceneSummary": "Worse, staring at pink too long actually raised irritation\u2014which makes it hilarious that...",
+      "lightingMood": "macro_bright_luma_157",
+      "actorCount": 2,
+      "actors": [
+        {
+          "id": "researcher",
+          "location": [
+            28.0,
+            1.75,
+            0.0
+          ],
+          "facing": "camera_direct",
+          "outfit": "Crisp lab coat (#DCE2EA) over dark slacks with burgundy tie (#8E2836)",
+          "headgear": "hair_swoosh",
+          "accessories": [
+            "tie"
+          ],
+          "heldProp": "Miniature pink cell diorama box containing vibrating inmate figure",
+          "activity": "Raising both palms in a dry deadpan shrug while miniature pink box trembles and rattles on desk before whip-pull loop",
+          "expression": "deadpan"
+        },
+        {
+          "id": "inmate",
+          "location": [
+            27.45,
+            1.15,
+            0.85
+          ],
+          "facing": "camera_direct",
+          "outfit": "Burnt-orange detention jumpsuit (#C85A28) scaled as tabletop diorama figure inside pink timeout box",
+          "headgear": "none",
+          "accessories": [
+            "belt"
+          ],
+          "heldProp": "Mini pink box walls",
+          "activity": "Shaking furiously with teeth-gritting irritation inside pink box as camera whips out",
+          "expression": "angry"
+        }
+      ],
+      "surroundingAssets": {
+        "foreground": [
+          "Teal gridded architect cutting mat across bright macro desk",
+          "Pair of miniature scale boxes: plain gray 'ISOLATION' box vs bright pink 'PINK CELL' box"
+        ],
+        "midground": [
+          "Compact lab LCD monitor displaying '2014 BASEL STUDY: 0% AGGRESSION DROP' bar chart",
+          "Open printed journal folder ('GENSCHOW & NOLL 2014') with taped sticky note",
+          "Brass desk lamp casting crisp warm-white pool over macro props"
+        ],
+        "background": [
+          "Bright lab pegboard & frosted daylight window cutout (visible_shadow=False) with cool-neutral daylight",
+          "Bookshelf with psychology binders and color-wheel swatch fan"
+        ],
+        "heroTextures": [
+          "cutting_mat_grid.png (PIL gridded cutting mat)",
+          "lcd_2014_basel_chart.png (PIL high-contrast LCD bar graph: Gray vs Pink identical bars)",
+          "paper_genschow_2014.png (PIL academic study cover & red 'ISOLATION != PINK' sticky note)"
+        ]
+      },
+      "cameraDirection": "Fast whip-pull zoom back across Zone C desk to match Zone A opening framing for seamless endless loop",
+      "sfxCue": "Rising hum cut cleanly on final frame (-14 LUFS seamless loop tail)"
+    }
+  ],
+  "workerDelegation": {
+    "01-reference-measurer": "Hold Style Bible v2 numeric targets: ZoneA cool moody luma ~84, ZoneB warm indoor luma ~114, ZoneC macro desk luma ~157, AgX Medium High Contrast exposure 0.0, glare threshold >= 2.4.",
+    "02-story-script-director": "Lock 141-word English paradox-to-loop script (~45s @ 195 WPM, 30fps) and deliver ElevenLabs v3/v4 + v2 scripts in 03_elevenlabs_vo_prompt.md; reconcile after user supplies VO audio.",
+    "03-character-rig-artist": "Build warden (police_cap, cop mustache, #233C64), inmate (none headgear, #C85A28), and researcher (hair_swoosh, tie #8E2836, #DCE2EA) via engine/character_rig.py with baked (1,1,1) brush/solidify ink outlines and forbidden blink frames around every heroNounFrame.",
+    "04-world-texture-artist": "Build seamless open-front ZoneA (X=0 Pfaeffikon cell), ZoneB (X=14 observation corridor + pink cell), and ZoneC (X=28 Basel macro lab desk) via engine/world_primitives.py + custom PIL textures in episodes/2026-11-29_swiss-pink-prison-cells/textures/.",
+    "05-lighting-camera-director": "Animate continuous zero-cut MainCamera track landing cleanly on each heroNounFrame (26-38mm lens, AUTO_CLAMPED Bezier, zero wall hits) with unobstructed window cutout GoboSpots per zone mood.",
+    "06-caption-audio-finisher": "Once user drops VO into episodes/2026-11-29_swiss-pink-prison-cells/audio/, run timing_and_vo.py --reconcile, generate Y=68% captions.ass, attach VSE audio, and stage clean out/colab_upload/2026-11-29_swiss-pink-prison-cells/ bundle.",
+    "07-visual-qa-judge": "Run strict 12-Gate zero-render audit (engine/qa_auditor.py) on built .blend, then grade Colab 8-still contact sheet against STYLE_BIBLE.md until >= 9.0/10 before full 30fps render."
+  }
+}
