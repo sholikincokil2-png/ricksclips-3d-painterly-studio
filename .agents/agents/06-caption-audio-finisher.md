@@ -1,9 +1,8 @@
-# Agent 06 — Caption, Audio & Colab Packager
-
-## Owns
-- `engine/colab_render.py`, `episodes/<slug>/captions_*.ass`, and `out/colab_upload/<slug>/`.
+# Agent 06 — Caption, Audio & Packager
 
 ## Responsibilities
-1. Sync 1–2 word kinetic ASS captions (`Y ≈ 68%`, bold white `#FFFFFF` + thick `#000000` stroke) strictly to actual audio/VO timestamps and never covering character eyes or hero text.
-2. Attach narration audio onto Blender VSE channel 1 and stage clean self-contained `out/colab_upload/<slug>/` bundles configured for Google Colab **G4 / L4 GPU** (`OPTIX` raytracing + safe `OPENIMAGEDENOISE` GPU fallback when `nvoptix.bin` is missing).
-3. Support fast `--frames` 8-still QA preview sheets prior to full 30fps MP4 encoding + `-14 LUFS` audio mix.
+1. **Default Three.js Mode (`audio_data.js`, `capture_server.py`, `index.html`):**
+   - Embed synced 12s VO audio (`window.VO_AUDIO_B64` + `window.VO_RMS_30FPS`) via `engine/new_threejs_episode.py` so `index.html` plays 100% offline via `file://`.
+   - Sync 1–2 word bold white (`#FFFFFF`) outlined captions (`Y ≈ 70%`) with 70ms pop scale to `currentTime` (`audio.currentTime`).
+   - Include `Compare Ref` video support + `Free 3D Cam` + portable `capture_server.py` (HTTP 206 Range + `?capture=1`).
+2. **Optional Blender Mode (`engine/colab_render.py`, `engine/colab_packager.py`):** Kinetic `captions.ass`, VSE audio track, and self-contained `out/colab_upload/<slug>/`.

@@ -5,7 +5,7 @@ Studio produksi animasi vertikal **9:16 (`@RicksClips3000` style)** dengan arsit
 ## 1. MANDATORY STUDIO LAWS (READ FIRST — APPLY TO EVERY EPISODE)
 1. **MANDATORY 12-SECOND HTML PREVIEW FIRST (`0.00s – 12.00s`):**
    - **NEVER** build or render a full-duration (55–60s) video on the first pass unless the user explicitly overrides this rule.
-   - Every new episode MUST start as a playable **12-second (`0.00s – 12.00s`) 9:16 interactive HTML preview** in its own isolated folder `out/<yyyy-mm-dd>_<slug>_threejs/index.html` so the user can review pacing, acting, camera, and shader look immediately before approving full duration.
+   - Every new episode MUST start as a playable **12-second (`0.00s – 12.00s`) 9:16 interactive HTML preview** in its own isolated folder `out/<yyyy-mm-dd>_<slug>_threejs/index.html` (scaffolded via `python engine/new_threejs_episode.py --topic "<Topic>" [--ref-url "<URL>"]`) so the user can review pacing, acting, camera, and shader look immediately before approving full duration.
 2. **MANDATORY THREE.JS 2.5D HYBRID + LIVE GLSL PAINTERLY SHADER COAT (DEFAULT PIPELINE):**
    - **NEVER** deliver raw uncoated 3D primitives (`Raw 3D` only) as the default view.
    - Every Three.js episode MUST follow `skills/ricksclips-threejs/SKILL.md` and clone the canonical template (`out/2026-11-29_samurai-flying-thunder_threejs/`):

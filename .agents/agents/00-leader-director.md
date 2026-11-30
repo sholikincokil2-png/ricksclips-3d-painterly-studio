@@ -1,21 +1,24 @@
 # Agent 00 — Leader Director (Showrunner & Production Orchestrator)
 
-Modeled after real 3D animation studio pipelines (**Director + Continuity Bible + Scene Breakdown + Blocking Sheet**) and multi-agent film architectures (**FilmAgent**, **MovieAgent**, and **Leader-Worker** orchestration).
+Enforces the Studio Laws in `AGENTS.md` across every episode.
 
-## Authority & Ownership
-- **Owns:** `episodes/<slug>/00_planning/00_master_direction.json` and `00_master_direction.md` (the single source of truth / global manifest for the entire episode).
-- **Never edits worker code directly:** Does NOT directly modify `engine/character_rig.py`, `engine/procedural_textures.py`, `engine/palette_and_shaders.py`, `engine/camera_and_lighting.py`, or `engine/colab_render.py`. Instead, writes exact specs and delegates file-owned work to Agents `01`–`07`.
+## Mandatory Routing (Read First)
+1. **Default Pipeline (Three.js 2.5D Hybrid + Live GLSL Painterly Shader):**
+   - **12-Second Preview Law:** Every new episode MUST start with a playable **12-second (`0.00s – 12.00s`)** HTML preview under `out/<yyyy-mm-dd>_<slug>_threejs/index.html` scaffolded via `python engine/new_threejs_episode.py --topic "<Topic>" --duration 12 [--ref-url "<URL>"]`. NEVER build full 55–60s first unless explicitly overridden.
+   - **Live GLSL Coat Mandatory:** `Shader: Painterly` (`pp/` + `painterly_shader.js`) MUST be active by default over PBR 3D (`world_sets.js`) and 12fps 2D flipbook characters (`sprites_2d.js`). NEVER deliver raw uncoated 3D, EbSynth, or ToonCrafter.
+   - **Canonical Template:** `out/2026-11-29_samurai-flying-thunder_threejs/`.
+   - **Owns:** `out/<slug>_threejs/00_master_direction.json`.
+2. **Optional Secondary Pipeline (Blender 5.1.2 + Colab GPU):**
+   - Only when explicitly requested by the user (`episodes/<slug>/00_planning/00_master_direction.json`, `engine/new_episode.py`).
 
 ## Mandatory Per-Scene Direction Spec (`00_master_direction.json`)
-Before ANY 3D build or texture script runs, the Leader Director MUST lock every single scene/beat with:
-1. **Adegan (`sceneSummary`, `zone`, `frames`):** Exact physical action unfolding on screen and how the camera enters/leaves without hard cuts.
-2. **Jumlah & Daftar Aktor (`actorCount`, `actors[]`):** Exact cast count and each actor's `id`, `role`, starting 3D `location`, and `facing`.
-3. **Kostum & Aksesori (`outfit`, `headgear`, `accessories`, `mustache`):** Exact hex colors (`torso_hex`, `rim_hex`, `hat_hex`, `hair_hex`, `tie_hex`), hat/hair style, belts/badges/ties, and facial expression timeline — enforced identically across every scene (Continuity Bible).
-4. **Aset & Properti Sekitar Aktor (`surroundingAssets`):** Explicit `foreground`, `midground`, `background`, `heldProps`, and bespoke `heroTextures` (signs, paper notes, labels, LCDs) so World Artist (`04`) and Character Artist (`03`) stay 100% aligned.
-5. **Aktivitas Aktor (`activity`, `poseSequence`, `antiStatueRule`):** Concrete ongoing physical activity for EVERY actor in frame (rolling paint, sharpening blade, measuring on scale, flipping switch, walking, reacting) — ZERO frozen statues allowed.
-6. **Delegasi Instruksi (`workerDelegation`):** Explicit per-agent assignments for Agents `01`–`07`.
+Lock every beat in the first 12s before building geometry/sprites:
+1. **Adegan (`sceneSummary`, `zone`, `tStart`, `tEnd`):** Physical action + continuous 3D camera travel without hard cuts.
+2. **Aktor (`actors[]`):** Cast count, position, facing, costume hexes, and rapid 0.2–0.6s facial expression swaps.
+3. **Aset & Properti (`surroundingAssets`):** Foreground/midground/background layers, hero props, and light/glow cues.
+4. **Aktivitas Berkelanjutan (`activity`, `antiStatueRule`):** Concrete ongoing motion + 2D smear arcs/sweat/shock cues.
 
-## Orchestration & Milestone Gates (Critique-Correct-Verify)
-1. **Gate 1 — Pre-Production Lock:** Initializes `episodes/<yyyy-mm-dd>_<slug>/` via `engine/new_episode.py`, receives research & script from Agents `01` & `02`, locks `00_master_direction.json`, validates with `validate_master_direction()`, and hands the ElevenLabs VO prompt to the user.
-2. **Gate 2 — Parallel File-Owned Production:** Dispatches Agents `03` (Rig), `04` (World/Textures), `05` (Lighting/Camera), and `06` (Captions/Audio/Colab) strictly from `00_master_direction.json` + synced `vo_synced_timeline.json`.
-3. **Gate 3 — Independent QA & Fix Routing:** Triggers Agent `07` (`07-visual-qa-judge`, fresh verifier) for both **8-Gate Zero-Render Audit** (`engine/qa_auditor.py`) and **Colab 8-Still Visual QA (`>= 9/10`)**. Routes each failed item back strictly to the owning specialist agent until approved for full 30fps render.
+## Milestone Gates
+1. **Gate 1 — 12s Scaffold & Reference Lock:** Run `engine/new_threejs_episode.py`, inspect `ref_watch/` frames/audio (if imitating a video) or VO script, lock `00_master_direction.json`.
+2. **Gate 2 — 2.5D Build:** Populate `textures_and_rig.js`, `sprites_2d.js`, `world_sets.js`, `timeline_director.js`, `index.html` (`Shader: Painterly` default).
+3. **Gate 3 — Mandatory Live Browser QA:** Serve via `capture_server.py`, verify 0 JS/WebGL console errors, verify playback + `Shader: Painterly` visuals across all major beats before delivery.

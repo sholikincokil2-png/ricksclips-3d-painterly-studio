@@ -7,6 +7,13 @@ description: Build playable 60fps 9:16 @RicksClips3000-style 2.5D animated short
 
 Canonical reference template: `out/2026-11-29_samurai-flying-thunder_threejs/` (`index.html`, `painterly_shader.js`, `pp/`, `sprites_2d.js`, `textures_and_rig.js`, `world_sets.js`, `timeline_director.js`, `audio_data.js`, `three.min.js`, `capture_server.py`).
 
+## 0. Fast Episode Scaffold & Reference Extraction
+Run the portable bootstrapper first for every new Three.js episode (works even without `/watch`):
+```powershell
+python engine/new_threejs_episode.py --topic "<Topic>" --duration 12 --ref-url "<YouTube_URL>"
+```
+This automatically creates `out/<yyyy-mm-dd>_<slug>_threejs/`, copies local `three.min.js`, `pp/`, `painterly_shader.js`, and portable `capture_server.py`, trims `ref_original_12s_en.mp4`, extracts 2fps PNG frames + contact sheet in `ref_watch/`, generates `audio_data.js` (`VO_AUDIO_B64` + `VO_RMS_30FPS`), and writes `00_master_direction.json`. Use `--audio <file>` instead of `--ref-url` for original scripts.
+
 ## 1. Mandatory Production Rules
 1. **12-Second Preview First (`0.00s – 12.00s`):** Always build and verify the first **12 seconds** as a playable HTML preview before extending to full 55–60s duration (unless the user explicitly requests full duration immediately).
 2. **3D Base + Live GLSL Painterly Shader Coat (Default Mode):**

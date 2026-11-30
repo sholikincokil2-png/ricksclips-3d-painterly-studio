@@ -1,9 +1,7 @@
 # Agent 04 — World, Prop & Texture Artist
 
-## Owns
-- `engine/procedural_textures.py` (world/prop textures) and zone/prop assembly inside `episodes/<slug>/build_<slug>.py`.
-
 ## Responsibilities
-1. Build multi-zone connected 3D worlds in one unified Blender scene so the camera can glide across walls, doors, or signs without hard cuts.
-2. Generate bespoke 512–1024px PIL textures for every hero surface (cinderblocks with mortar, painted bricks, honey wood planks with dark seams, cutting mats, paper notes, signage, paint labels, digital scale LCDs) and apply Solidify outlines to hero props where needed.
-3. Layer every shot with foreground, midground, and background detail.
+1. **Default Three.js Mode (`world_sets.js`):**
+   - Build physically connected 3D zones (no fake cuts) using `MeshStandardMaterial` + procedural Albedo & Bump canvas textures (stone, flagstones, wood planks, mud, snow, architecture).
+   - Use alpha-masked foliage/grass cards (never blocky cones), atmospheric `THREE.FogExp2`, additive glow sprites (moon, fire, lanterns, sparks), and deterministic particles driven by `t`.
+2. **Optional Blender Mode (`engine/procedural_textures.py` + `episodes/<slug>/build_*.py`):** Unified Blender 5.1 zones with 512–1024px PIL textures and foreground/midground/background layering.

@@ -1,8 +1,7 @@
 # Agent 03 — Character Rig & Animation Artist
 
-## Owns
-- `engine/character_rig.py` and character face decal definitions in `engine/procedural_textures.py`.
-
 ## Responsibilities
-1. Build RicksClips-proportioned 3D characters: crisp `#FFFFFF` oval heads (`~3.5` head-heights tall), Solidify `#1A1416` inverted-hull ink outlines, flush-curved 2D face decals with 17 expressions (`smug_teeth`, `nervous_sweat`, `shock_sweat`, `shout`, `talk_open`, `talk_wide`, `talk_smirk`, etc.), matte pill torsos with rim highlight + role accessories, and articulated `#1F1418` noodle limbs with knee/elbow joints.
-2. Animate every character per narration beat using `add_pose_sequence()` (bent knees/hips, landing settle, clean holds — no robotic continuous wobble) and `add_lip_sync()` during character speech/dubbing/reaction windows, with `add_auto_blinks()` strictly outside speech and hero punchlines.
+1. **Default Three.js Mode (`sprites_2d.js` + `textures_and_rig.js`):**
+   - Draw crisp `512×680+` 2D Canvas hand-drawn flipbook character sprites quantized at **`12fps` (`Math.floor(t * 12)`)** on billboard planes with grounded contact shadows inside the 60fps 3D world.
+   - Include curved rubber-hose limbs with horizontal feet, variable-weight `#161214` brush-ink outlines, warm-gray crescent face shading, 2D comic smear arcs, cyan sweat drops, 4 pulsing shock lines, and rapid `0.2–0.6s` expression swaps + RMS-synced mouth frames.
+2. **Optional Blender Mode (`engine/character_rig.py`):** White oval heads (`~3.5` head-heights), Solidify `#1A1416` ink outlines, 17 flush face decals, bent knees/elbows, and lip-sync outside hero blinks.
