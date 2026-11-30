@@ -133,8 +133,9 @@ def prepare_reference_video(ref_url: str, ep_dir: str, duration_sec: float):
     os.makedirs(frames_dir, exist_ok=True)
 
     full_dl = os.path.join(ref_dir, "source_full.mp4")
+    js_rt_args = ["--js-runtimes", "node"] if shutil.which("node") else []
     subprocess.run([
-        "yt-dlp", "-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
+        "yt-dlp", *js_rt_args, "-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
         "--merge-output-format", "mp4", "-o", full_dl, ref_url,
     ], check=True)
 
@@ -157,11 +158,13 @@ def prepare_reference_video(ref_url: str, ep_dir: str, duration_sec: float):
         "-vf", "fps=2,scale=270:480,tile=6x4", "-q:v", "3", sheet_path,
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    # Try auto-downloading English subtitles/captions (VTT word timestamps) if available
-    subprocess.run([
-        "yt-dlp", "--skip-download", "--write-auto-subs", "--write-subs",
-        "--sub-lang", "en,en-orig", "--sub-format", "vtt", "-o", os.path.join(ref_dir, "subs"), ref_url,
-    ], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # Try auto-downloading English subtitles/captions (single lang to reduce 429 rate-limits)
+    sub_res = subprocess.run([
+        "yt-dlp", *js_rt_args, "--skip-download", "--write-auto-subs", "--write-subs",
+        "--sub-lang", "en", "--sub-format", "vtt", "-o", os.path.join(ref_dir, "subs"), ref_url,
+    ], check=False, capture_output=True, text=True)
+    if not os.path.isfile(os.path.join(ref_dir, "subs.en.vtt")):
+        print("NOTE: Optional VTT subtitles not downloaded (rate-limited or unavailable); transcribe from audio if needed.")
 
     mp3_path, js_path, rms_len = write_audio_data_js(ref_clip, ep_dir, duration_sec)
     return {
