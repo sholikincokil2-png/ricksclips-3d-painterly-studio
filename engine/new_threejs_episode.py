@@ -3,6 +3,7 @@
 import argparse
 import array
 import base64
+import html
 import json
 import math
 import os
@@ -37,8 +38,8 @@ def make_unique_threejs_dir(raw_slug: str, use_date: bool = True):
     return candidate, ep_dir
 
 
-def copy_canonical_runtime(ep_dir: str):
-    """Copy local UMD Three.js, GLSL painterly post-processing, and portable capture server."""
+def copy_canonical_runtime(ep_dir: str, topic: str, duration_sec: float):
+    """Copy local UMD Three.js, GLSL painterly post-processing, portable capture server, and starter index.html."""
     if not os.path.isdir(CANONICAL_TEMPLATE):
         raise FileNotFoundError(f"Canonical template missing: {CANONICAL_TEMPLATE}")
     for fname in ("three.min.js", "painterly_shader.js", "capture_server.py"):
@@ -51,6 +52,25 @@ def copy_canonical_runtime(ep_dir: str):
         if os.path.isdir(pp_dst):
             shutil.rmtree(pp_dst)
         shutil.copytree(pp_src, pp_dst)
+
+    # Pre-wire index.html with EffectComposer + Painterly Shader default + Compare Ref + Free 3D Cam
+    idx_src = os.path.join(CANONICAL_TEMPLATE, "index.html")
+    if os.path.isfile(idx_src):
+        with open(idx_src, "r", encoding="utf-8") as fh:
+            raw = fh.read()
+        safe_topic = html.escape(topic)
+        dur_int = int(round(duration_sec))
+        raw = raw.replace("Why Samurai Feared The Flying Thunder", safe_topic)
+        raw = raw.replace("const DURATION = 12.0;", f"const DURATION = {duration_sec:.2f};")
+        raw = raw.replace('max="12"', f'max="{duration_sec:g}"')
+        raw = raw.replace("00.00 / 12.00s", f"00.00 / {duration_sec:.2f}s")
+        raw = raw.replace("(0–12s)", f"(0–{dur_int}s)")
+        raw = raw.replace("12s Painterly", f"{dur_int}s Painterly")
+        if dur_int != 12:
+            raw = raw.replace("ref_original_12s_en.mp4", f"ref_original_{dur_int}s.mp4")
+            raw = raw.replace("vo_12s.mp3", f"vo_{dur_int}s.mp3")
+        with open(os.path.join(ep_dir, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(raw)
 
 
 def compute_30fps_rms(wav_path: str, duration_sec: float) -> list:
@@ -137,10 +157,10 @@ def prepare_reference_video(ref_url: str, ep_dir: str, duration_sec: float):
         "-vf", "fps=2,scale=270:480,tile=6x4", "-q:v", "3", sheet_path,
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    # Try auto-downloading subtitles/captions if available
+    # Try auto-downloading English subtitles/captions (VTT word timestamps) if available
     subprocess.run([
         "yt-dlp", "--skip-download", "--write-auto-subs", "--write-subs",
-        "--sub-lang", "en", "--sub-format", "srt/vtt", "-o", os.path.join(ref_dir, "subs"), ref_url,
+        "--sub-lang", "en,en-orig", "--sub-format", "vtt", "-o", os.path.join(ref_dir, "subs"), ref_url,
     ], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     mp3_path, js_path, rms_len = write_audio_data_js(ref_clip, ep_dir, duration_sec)
@@ -198,12 +218,12 @@ def main():
     args = parser.parse_args()
 
     slug, ep_dir = make_unique_threejs_dir(args.topic, use_date=not args.no_date)
-    copy_canonical_runtime(ep_dir)
+    copy_canonical_runtime(ep_dir, args.topic, args.duration)
     manifest_path = write_starter_manifest(ep_dir, args.topic, slug, args.duration, args.ref_url)
 
     print(f"THREEJS_EPISODE_READY: {ep_dir}")
     print(f"MANIFEST: {manifest_path}")
-    print("COPIED_RUNTIME: three.min.js, pp/, painterly_shader.js, capture_server.py")
+    print("COPIED_RUNTIME: three.min.js, pp/, painterly_shader.js, capture_server.py, index.html")
 
     if args.ref_url:
         info = prepare_reference_video(args.ref_url, ep_dir, args.duration)
@@ -215,7 +235,7 @@ def main():
         mp3_path, js_path, rms_len = write_audio_data_js(args.audio, ep_dir, args.duration)
         print(f"AUDIO_DATA_JS: {js_path} (rmsSamples={rms_len})")
 
-    print("NEXT_REQUIRED_FILES: textures_and_rig.js, sprites_2d.js, world_sets.js, timeline_director.js, index.html")
+    print("NEXT_REQUIRED_FILES: textures_and_rig.js, sprites_2d.js, world_sets.js, timeline_director.js (index.html pre-wired)")
     print("NEXT_QA_STEP: python capture_server.py --dir <ep_dir> -> verify 0 JS/WebGL errors in Shader: Painterly mode")
 
 

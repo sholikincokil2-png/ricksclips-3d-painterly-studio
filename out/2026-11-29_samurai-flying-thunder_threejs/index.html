@@ -590,20 +590,20 @@
     }
 
     scrubber.value = t.toFixed(2);
-    timecodeEl.textContent = `${t.toFixed(2).padStart(5, '0')} / 12.00s`;
+    timecodeEl.textContent = `${t.toFixed(2).padStart(5, '0')} / ${DURATION.toFixed(2)}s`;
     shotLabelEl.textContent = info.shot.name;
   }
 
   function tick(now) {
     requestAnimationFrame(tick);
-    const dt = Math.min(0.05, (now - lastPerf) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - lastPerf) / 1000));
     lastPerf = now;
 
     if (playing) {
       if (!audio.paused && !isNaN(audio.currentTime) && audio.readyState >= 2) {
-        currentTime = audio.currentTime;
+        currentTime = Math.max(0, audio.currentTime);
       } else {
-        currentTime += dt * playbackRate;
+        currentTime = Math.max(0, currentTime + dt * playbackRate);
       }
       if (currentTime >= DURATION) {
         currentTime = DURATION;

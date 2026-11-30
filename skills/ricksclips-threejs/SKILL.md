@@ -12,7 +12,7 @@ Run the portable bootstrapper first for every new Three.js episode (works even w
 ```powershell
 python engine/new_threejs_episode.py --topic "<Topic>" --duration 12 --ref-url "<YouTube_URL>"
 ```
-This automatically creates `out/<yyyy-mm-dd>_<slug>_threejs/`, copies local `three.min.js`, `pp/`, `painterly_shader.js`, and portable `capture_server.py`, trims `ref_original_12s_en.mp4`, extracts 2fps PNG frames + contact sheet in `ref_watch/`, generates `audio_data.js` (`VO_AUDIO_B64` + `VO_RMS_30FPS`), and writes `00_master_direction.json`. Use `--audio <file>` instead of `--ref-url` for original scripts.
+This automatically creates `out/<yyyy-mm-dd>_<slug>_threejs/`, copies local `three.min.js`, `pp/`, `painterly_shader.js`, portable `capture_server.py`, and pre-wired `index.html` (`EffectComposer` + `Shader: Painterly` default), trims `ref_original_12s_en.mp4`, extracts 2fps PNG frames + contact sheet + VTT subs in `ref_watch/`, generates `audio_data.js` (`VO_AUDIO_B64` + `VO_RMS_30FPS`), and writes `00_master_direction.json`. Use `--audio <file>` instead of `--ref-url` for original scripts.
 
 ## 1. Mandatory Production Rules
 1. **12-Second Preview First (`0.00s – 12.00s`):** Always build and verify the first **12 seconds** as a playable HTML preview before extending to full 55–60s duration (unless the user explicitly requests full duration immediately).
