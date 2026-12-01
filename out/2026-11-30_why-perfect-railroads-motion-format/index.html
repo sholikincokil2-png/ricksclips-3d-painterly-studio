@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Motion Format Uji Adegan 1 — Why Perfect Railroads Don't Work (0-8s, Tanpa Suara)</title>
+<style>
+  :root {
+    --bg: #0a0d14;
+    --panel: #141926;
+    --border: #262f44;
+    --accent: #46af7d;
+    --text: #eef2f8;
+    --muted: #8b96ad;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top, #172138 0%, var(--bg) 68%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 14px;
+    user-select: none;
+  }
+  body.clean-mode {
+    background: #000;
+    padding: 0;
+  }
+  body.clean-mode header,
+  body.clean-mode .controls,
+  body.clean-mode .frame-tag,
+  body.clean-mode #refContainer { display: none !important; }
+  body.clean-mode .stage-row { padding: 0; width: 100vw; height: 100vh; }
+  body.clean-mode .phone-frame { max-height: none; height: 100vh; width: calc(100vh * 9 / 16); border: none; border-radius: 0; box-shadow: none; }
+
+  header {
+    width: 100%;
+    max-width: 1080px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 12px;
+    background: rgba(20, 25, 38, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .badge {
+    background: linear-gradient(135deg, #e07a3c, #b54524);
+    color: #fff;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .title { font-size: 14px; font-weight: 700; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .shot-pill {
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(70, 175, 125, 0.18); border: 1px solid rgba(70, 175, 125, 0.45);
+    color: #9af0c6; min-width: 165px; text-align: center;
+  }
+  .stage-row {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    gap: 18px; padding: 10px 0; width: 100%;
+  }
+  .phone-frame {
+    position: relative; height: 100%; aspect-ratio: 9 / 16; max-height: 760px;
+    background: #000; border-radius: 18px; overflow: hidden;
+    border: 2px solid #2b354d; box-shadow: 0 22px 60px rgba(0, 0, 0, 0.68);
+  }
+  .frame-tag {
+    position: absolute; top: 10px; left: 10px; z-index: 20;
+    background: rgba(12, 14, 20, 0.72); border: 1px solid rgba(255,255,255,0.16);
+    color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px;
+    border-radius: 6px; pointer-events: none;
+  }
+  #glCanvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+  #safeGuide {
+    display: none;
+    position: absolute;
+    /* Zona Aman Motion Format 9:16 (1080x1920): atas 180px (9.375%), bawah 300px (15.625%), kanan 150px (13.88%) */
+    top: 9.375%; bottom: 15.625%; left: 3%; right: 13.88%;
+    border: 2px dashed rgba(90, 240, 175, 0.75);
+    pointer-events: none; z-index: 18;
+  }
+  #safeGuide.show { display: block; }
+  #pointerCallout {
+    position: absolute; inset: 0; pointer-events: none; z-index: 16;
+  }
+  #refContainer { display: none; }
+  #refContainer.show { display: block; }
+  #refVideo { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .controls {
+    width: 100%; max-width: 1080px; background: rgba(20, 25, 38, 0.92);
+    border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .timeline-wrap { position: relative; width: 100%; height: 26px; display: flex; flex-direction: column; justify-content: center; }
+  .shot-bars { display: flex; width: 100%; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; pointer-events: none; }
+  .shot-seg { height: 100%; opacity: 0.78; }
+  #scrubber { position: absolute; inset: 0; width: 100%; margin: 0; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+  #scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 22px; border-radius: 4px;
+    background: #fff; border: 2px solid var(--accent); box-shadow: 0 0 10px rgba(70,175,125,0.7);
+  }
+  .btn-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .btn-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  button {
+    background: #222a3e; color: var(--text); border: 1px solid #33405c; border-radius: 8px;
+    padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: #69d19e; color: #fff; min-width: 78px; }
+  button.active { background: rgba(70, 175, 125, 0.24); border-color: var(--accent); color: #a9f5d0; }
+  .timecode { font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 700; color: #d6deef; min-width: 112px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="badge">Motion Format · Uji Adegan 1</span>
+    <div>
+      <div class="title">Why Perfect Railroads Don't Work — Gambar Uji 0–8 Detik (Tanpa Suara)</div>
+      <div class="sub">Alur Motion Format Langkah 3 · Depth+Normal Outlines · Anisotropic Kuwahara · Camera Motion Blur</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div class="shot-pill" id="fpsBadge" style="min-width:74px;">60 FPS</div>
+    <div class="shot-pill" id="shotLabel">1A: Gergaji Celah Rel</div>
+  </div>
+</header>
+
+<div class="stage-row">
+  <div class="phone-frame" id="glContainer">
+    <div class="frame-tag" id="primaryTag">UJI ADEGAN 1 (TANPA SUARA)</div>
+    <canvas id="glCanvas"></canvas>
+    <svg id="pointerCallout" viewBox="0 0 1080 1920" preserveAspectRatio="none"></svg>
+    <div id="safeGuide"></div>
+  </div>
+
+  <div class="phone-frame" id="refContainer">
+    <div class="frame-tag">REFERENSI ASLI @RICKSCLIPS3000</div>
+    <video id="refVideo" src="./ref_original_12s_en.mp4" muted playsinline preload="auto"></video>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="timeline-wrap">
+    <div class="shot-bars" id="shotBars"></div>
+    <input id="scrubber" type="range" min="0" max="8" step="0.01" value="0" />
+  </div>
+  <div class="btn-row">
+    <div class="btn-group">
+      <button id="btnPlay" class="primary">Pause</button>
+      <button id="btnRestart">Ulang (R)</button>
+      <span class="timecode" id="timecode">00.00 / 08.00s</span>
+      <button id="btnSpeed">1.0x</button>
+    </div>
+    <div class="btn-group" id="shotButtons"></div>
+    <div class="btn-group">
+      <button id="btnShader" class="active">Shader: Painterly</button>
+      <button id="btnMotionBlur" class="active">Motion Blur: ON</button>
+      <button id="btnCharFps" class="active">Anim: 60fps</button>
+      <button id="btnSafeZone">Zona Aman</button>
+      <button id="btnCompare">Compare Ref</button>
+      <button id="btnOrbit">Free 3D Cam</button>
+    </div>
+  </div>
+</div>
+
+<script src="./three.min.js"></script>
+<script src="./pp/CopyShader.js"></script>
+<script src="./pp/Pass.js"></script>
+<script src="./pp/ShaderPass.js"></script>
+<script src="./pp/RenderPass.js"></script>
+<script src="./pp/EffectComposer.js"></script>
+<script src="./painterly_shader.js"></script>
+<script src="./textures_and_rig.js"></script>
+<script src="./sprites_2d.js"></script>
+<script src="./world_sets.js"></script>
+<script src="./director_adegan1.js"></script>
+
+<script>
+(function () {
+  window.__errs = [];
+  window.addEventListener('error', (e) => window.__errs.push(String(e.message || e.error)));
+  window.addEventListener('unhandledrejection', (e) => window.__errs.push(String(e.reason)));
+
+  const params = new URLSearchParams(window.location.search);
+  const cleanMode = params.has('clean') || params.has('t');
+  if (cleanMode) document.body.classList.add('clean-mode');
+
+  const DURATION = 8.00;
+  const canvas = document.getElementById('glCanvas');
+  const glContainer = document.getElementById('glContainer');
+  const pointerSvg = document.getElementById('pointerCallout');
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.18;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(46, 9 / 16, 0.1, 360);
+
+  const depthNormal = window.RC_DEPTH_NORMAL(540, 960);
+  const composer = new THREE.EffectComposer(renderer);
+  const renderPass = new THREE.RenderPass(scene, camera);
+  const painterlyPass = new THREE.ShaderPass(window.RC_PAINTERLY_SHADER);
+  const motionBlurPass = new THREE.ShaderPass(window.RC_MOTION_BLUR_SHADER);
+  composer.addPass(renderPass);
+  composer.addPass(painterlyPass);
+  composer.addPass(motionBlurPass);
+
+  const prevVP = new THREE.Matrix4();
+  const currVP = new THREE.Matrix4();
+  const invVP = new THREE.Matrix4();
+  let initialized = false;
+
+  function resize() {
+    const w = cleanMode ? 540 : (glContainer.clientWidth || 360);
+    const h = cleanMode ? 960 : (glContainer.clientHeight || 640);
+    const pr = cleanMode ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+    renderer.setPixelRatio(pr);
+    renderer.setSize(w, h, false);
+    composer.setPixelRatio(pr);
+    composer.setSize(w, h);
+    depthNormal.setSize(Math.round(w * pr * 0.75), Math.round(h * pr * 0.75));
+    painterlyPass.uniforms.uResolution.value.set(w * pr, h * pr);
+    painterlyPass.uniforms.uCameraNear.value = camera.near;
+    painterlyPass.uniforms.uCameraFar.value = camera.far;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if (initialized) renderAt(currentTime);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const director = window.RC_DIRECTOR.createDirector(scene, camera);
+
+  const btnPlay = document.getElementById('btnPlay');
+  const btnRestart = document.getElementById('btnRestart');
+  const btnSpeed = document.getElementById('btnSpeed');
+  const btnShader = document.getElementById('btnShader');
+  const btnMotionBlur = document.getElementById('btnMotionBlur');
+  const btnCharFps = document.getElementById('btnCharFps');
+  const btnSafeZone = document.getElementById('btnSafeZone');
+  const btnCompare = document.getElementById('btnCompare');
+  const btnOrbit = document.getElementById('btnOrbit');
+  const scrubber = document.getElementById('scrubber');
+  const timecodeEl = document.getElementById('timecode');
+  const shotLabelEl = document.getElementById('shotLabel');
+  const fpsBadge = document.getElementById('fpsBadge');
+  const safeGuide = document.getElementById('safeGuide');
+  const refContainer = document.getElementById('refContainer');
+  const refVideo = document.getElementById('refVideo');
+  const shotBars = document.getElementById('shotBars');
+  const shotButtons = document.getElementById('shotButtons');
+
+  director.SHOTS.forEach((s) => {
+    const seg = document.createElement('div');
+    seg.className = 'shot-seg';
+    seg.style.flex = String(s.end - s.start);
+    seg.style.background = s.color;
+    shotBars.appendChild(seg);
+    const b = document.createElement('button');
+    b.textContent = s.name.split(':')[0];
+    b.title = s.name;
+    b.onclick = () => seekTo(s.start + 0.03);
+    shotButtons.appendChild(b);
+  });
+
+  let playing = !cleanMode;
+  let currentTime = 0.0;
+  let playbackRate = 1.0;
+  let renderMode = 'painterly';
+  let motionBlurEnabled = true;
+  let charFpsMode = 60;
+  let compareMode = false;
+  let freeOrbit = false;
+  let hasLivePrevVP = false;
+  let lastLiveTime = -1;
+  let lastPerf = performance.now();
+  let fpsFrames = 0;
+  let fpsLastCheck = performance.now();
+
+  let orbitTarget = new THREE.Vector3(0, 1.2, 0);
+  let orbitRadius = 4.5, orbitTheta = 0.25, orbitPhi = 1.25;
+  let dragging = false, lastX = 0, lastY = 0;
+
+  function syncOrbitFromCamera(camPos, camTarget) {
+    orbitTarget.copy(camTarget);
+    const offset = camPos.clone().sub(camTarget);
+    orbitRadius = Math.max(1.2, offset.length());
+    orbitTheta = Math.atan2(offset.x, offset.z);
+    orbitPhi = Math.acos(Math.max(-0.98, Math.min(0.98, offset.y / orbitRadius)));
+  }
+  function updateOrbitCamera() {
+    camera.position.set(
+      orbitTarget.x + orbitRadius * Math.sin(orbitPhi) * Math.sin(orbitTheta),
+      orbitTarget.y + orbitRadius * Math.cos(orbitPhi),
+      orbitTarget.z + orbitRadius * Math.sin(orbitPhi) * Math.cos(orbitTheta)
+    );
+    camera.lookAt(orbitTarget);
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!freeOrbit) { togglePlay(); return; }
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!freeOrbit || !dragging) return;
+    orbitTheta -= (e.clientX - lastX) * 0.008;
+    orbitPhi = Math.max(0.15, Math.min(Math.PI - 0.15, orbitPhi - (e.clientY - lastY) * 0.008));
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('wheel', (e) => {
+    if (!freeOrbit) return;
+    e.preventDefault();
+    orbitRadius = Math.max(1.0, Math.min(120.0, orbitRadius + e.deltaY * 0.02));
+  }, { passive: false });
+
+  function updatePointer(pointer) {
+    if (!pointer || pointer.opacity <= 0.02) {
+      pointerSvg.innerHTML = '';
+      return;
+    }
+    const px = Math.max(120, Math.min(820, pointer.nx * 1080));
+    const py = Math.max(320, Math.min(1480, pointer.ny * 1920));
+    const lx = Math.min(880, px + 145);
+    const ly = py - 115;
+    pointerSvg.innerHTML = `
+      <g opacity="${pointer.opacity.toFixed(2)}">
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="16" fill="#FFAA32" fill-opacity="0.32" />
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="#FFFDF6" stroke="#161214" stroke-width="3" />
+        <polyline points="${px.toFixed(1)},${py.toFixed(1)} ${(px + 45).toFixed(1)},${ly.toFixed(1)} ${lx.toFixed(1)},${ly.toFixed(1)}"
+          fill="none" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round" />
+        <text x="${(lx + 10).toFixed(1)}" y="${(ly + 10).toFixed(1)}" fill="#FFFDF6" stroke="#161214" stroke-width="7" paint-order="stroke"
+          font-family="Consolas, monospace" font-weight="800" font-size="36">${pointer.text}</text>
+      </g>
+    `;
+  }
+
+  function renderAt(t) {
+    const useMB = motionBlurEnabled && !freeOrbit;
+    const isContinuousLive = playing && hasLivePrevVP && Math.abs(t - lastLiveTime) < 0.1;
+    if (useMB && renderMode === 'painterly' && !isContinuousLive) {
+      const prevT = Math.max(0, t - 0.032);
+      director.evaluate(prevT, false);
+      camera.updateMatrixWorld(true);
+      prevVP.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    }
+
+    const info = director.evaluate(t, freeOrbit);
+    if (freeOrbit) updateOrbitCamera();
+    camera.updateMatrixWorld(true);
+
+    if (renderMode === 'painterly') {
+      depthNormal.capture(renderer, scene, camera);
+      painterlyPass.uniforms.tDepth.value = depthNormal.depthTexture;
+      painterlyPass.uniforms.tNormal.value = depthNormal.target.texture;
+      painterlyPass.uniforms.uCameraNear.value = camera.near;
+      painterlyPass.uniforms.uCameraFar.value = camera.far;
+      painterlyPass.uniforms.uTime.value = t;
+
+      currVP.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+      invVP.copy(currVP).invert();
+      motionBlurPass.uniforms.tDepth.value = depthNormal.depthTexture;
+      motionBlurPass.uniforms.uInvViewProjection.value.copy(invVP);
+      motionBlurPass.uniforms.uPrevViewProjection.value.copy(useMB ? prevVP : currVP);
+      motionBlurPass.uniforms.uMotionBlurStrength.value = useMB ? (isContinuousLive ? 1.85 : 1.05) : 0.0;
+      motionBlurPass.uniforms.uTime.value = t;
+
+      composer.render();
+      prevVP.copy(currVP);
+      hasLivePrevVP = true;
+      lastLiveTime = t;
+    } else {
+      renderer.render(scene, camera);
+      hasLivePrevVP = false;
+    }
+
+    updatePointer(info.pointer);
+    scrubber.value = t.toFixed(2);
+    timecodeEl.textContent = `${t.toFixed(2).padStart(5, '0')} / ${DURATION.toFixed(2)}s`;
+    shotLabelEl.textContent = info.shot.name;
+  }
+
+  function syncRefVideo(force = false) {
+    if (!compareMode) { if (!refVideo.paused) refVideo.pause(); return; }
+    if (force || Math.abs(refVideo.currentTime - currentTime) > 0.12) {
+      try { refVideo.currentTime = Math.min(currentTime, DURATION - 0.02); } catch (_) {}
+    }
+    if (playing && refVideo.paused) { refVideo.playbackRate = playbackRate; refVideo.play().catch(() => {}); }
+    else if (!playing && !refVideo.paused) { refVideo.pause(); }
+  }
+
+  function seekTo(t) {
+    currentTime = Math.max(0, Math.min(DURATION, t));
+    if (compareMode) { try { refVideo.currentTime = Math.min(currentTime, DURATION - 0.02); } catch (_) {} }
+    renderAt(currentTime);
+  }
+  function togglePlay() {
+    playing = !playing;
+    btnPlay.textContent = playing ? 'Pause' : 'Play';
+    lastPerf = performance.now();
+    syncRefVideo(true);
+  }
+
+  btnPlay.onclick = togglePlay;
+  btnRestart.onclick = () => { seekTo(0); if (!playing) togglePlay(); };
+  btnSpeed.onclick = () => {
+    playbackRate = (playbackRate === 1.0) ? 0.5 : 1.0;
+    btnSpeed.textContent = playbackRate.toFixed(1) + 'x';
+    refVideo.playbackRate = playbackRate;
+  };
+  btnShader.onclick = () => {
+    renderMode = (renderMode === 'painterly') ? 'raw3d' : 'painterly';
+    btnShader.textContent = renderMode === 'painterly' ? 'Shader: Painterly' : 'Shader: Raw 3D';
+    btnShader.classList.toggle('active', renderMode === 'painterly');
+    renderAt(currentTime);
+  };
+  btnMotionBlur.onclick = () => {
+    motionBlurEnabled = !motionBlurEnabled;
+    btnMotionBlur.textContent = motionBlurEnabled ? 'Motion Blur: ON' : 'Motion Blur: OFF';
+    btnMotionBlur.classList.toggle('active', motionBlurEnabled);
+    renderAt(currentTime);
+  };
+  btnCharFps.onclick = () => {
+    charFpsMode = (charFpsMode === 60) ? 12 : 60;
+    director.setCharFps(charFpsMode);
+    btnCharFps.textContent = `Anim: ${charFpsMode}fps`;
+    btnCharFps.classList.toggle('active', charFpsMode === 60);
+    renderAt(currentTime);
+  };
+  btnSafeZone.onclick = () => {
+    safeGuide.classList.toggle('show');
+    btnSafeZone.classList.toggle('active');
+  };
+  btnCompare.onclick = () => {
+    compareMode = !compareMode;
+    refContainer.classList.toggle('show', compareMode);
+    btnCompare.classList.toggle('active', compareMode);
+    setTimeout(resize, 20);
+    syncRefVideo(true);
+  };
+  btnOrbit.onclick = () => {
+    freeOrbit = !freeOrbit;
+    btnOrbit.classList.toggle('active', freeOrbit);
+    if (freeOrbit) {
+      const info = director.evaluate(currentTime, false);
+      syncOrbitFromCamera(info.camPos, info.camTarget);
+    }
+    renderAt(currentTime);
+  };
+  scrubber.addEventListener('input', () => {
+    playing = false;
+    btnPlay.textContent = 'Play';
+    seekTo(parseFloat(scrubber.value));
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+    else if (e.key === 'r' || e.key === 'R') { seekTo(0); if (!playing) togglePlay(); }
+    else if (e.key === 'ArrowRight') { seekTo(currentTime + 0.25); }
+    else if (e.key === 'ArrowLeft') { seekTo(currentTime - 0.25); }
+  });
+
+  // Expose Motion Format `window.MF` deterministic API!
+  window.MF = {
+    W: 1080,
+    H: 1920,
+    RASIO: '9:16',
+    DURATION,
+    ready: false,
+    seek: (t) => {
+      playing = false;
+      currentTime = Math.max(0, Math.min(DURATION, t));
+      renderAt(currentTime);
+    }
+  };
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.max(0, Math.min(0.05, (now - lastPerf) / 1000));
+    lastPerf = now;
+
+    fpsFrames++;
+    if (now - fpsLastCheck >= 400) {
+      const fps = Math.round((fpsFrames * 1000) / (now - fpsLastCheck));
+      if (fpsBadge) fpsBadge.textContent = `${fps} FPS`;
+      fpsFrames = 0;
+      fpsLastCheck = now;
+    }
+
+    if (playing) {
+      currentTime += dt * playbackRate;
+      if (currentTime >= DURATION) currentTime = 0.0;
+      syncRefVideo(false);
+      renderAt(currentTime);
+    }
+  }
+
+  const startT = params.has('t') ? parseFloat(params.get('t')) || 0 : 0.0;
+  initialized = true;
+  renderAt(startT);
+  window.MF.ready = true;
+  if (!cleanMode) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

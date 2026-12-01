@@ -29,8 +29,13 @@ apikey.txt
 *.m4a
 *.dll
 tools/
+vendor/
 out/colab_upload/
 **/ref_watch/
+**/ref_2fps/
+**/.potret/
+**/.potret_full/
+**/.render_frames/
 **/ebsynth_work/
 episodes/*/ref_frames/
 episodes/*/textures/

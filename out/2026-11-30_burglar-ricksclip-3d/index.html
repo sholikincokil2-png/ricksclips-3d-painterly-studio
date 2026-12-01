@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>RicksClip Remake 3D Sinematik — The Burglar Who Only Moved Furniture (58.37s Zero-Cut)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #040810; --panel: #0c1422; --border: #1e2e46;
+    --accent: #e5a84b; --text: #eef3fa; --muted: #8ea0ba;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top, #102038 0%, var(--bg) 72%);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    height: 100vh; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 12px 16px 14px; user-select: none;
+  }
+  body.clean-mode { background: #000; padding: 0; }
+  body.clean-mode header, body.clean-mode .controls, body.clean-mode .frame-tag { display: none !important; }
+  body.clean-mode .stage-row { padding: 0; width: 100vw; height: 100vh; }
+  body.clean-mode .phone-frame { max-height: none; height: 100vh; width: calc(100vh * 9 / 16); border: none; border-radius: 0; box-shadow: none; }
+
+  header {
+    width: 100%; max-width: 1040px; display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 7px 14px; background: rgba(12, 20, 34, 0.92);
+    border: 1px solid var(--border); border-radius: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .badge {
+    background: linear-gradient(135deg, #e5a84b, #b57424);
+    color: #0e131a; font-weight: 800; font-size: 11px; letter-spacing: 0.6px;
+    padding: 4px 9px; border-radius: 6px; text-transform: uppercase;
+  }
+  .title { font-size: 14px; font-weight: 700; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .shot-pill {
+    font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+    background: rgba(229, 168, 75, 0.16); border: 1px solid rgba(229, 168, 75, 0.45);
+    color: #ffd996; min-width: 195px; text-align: center;
+  }
+  .stage-row { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 0; width: 100%; }
+  .phone-frame {
+    position: relative; height: 100%; aspect-ratio: 9 / 16; max-height: 760px;
+    background: #030812; border-radius: 18px; overflow: hidden;
+    border: 2px solid #22324c; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+  }
+  .frame-tag {
+    position: absolute; top: 10px; left: 10px; z-index: 20;
+    background: rgba(8, 13, 22, 0.74); border: 1px solid rgba(255,255,255,0.16);
+    color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px;
+    border-radius: 6px; pointer-events: none;
+  }
+  #glCanvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+
+  #captionBox {
+    position: absolute; left: 6%; right: 14%; bottom: 21%;
+    text-align: center; z-index: 14; pointer-events: none;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+    font-size: clamp(22px, 4.4vh, 42px); line-height: 1.1; color: #FFFFFF;
+    -webkit-text-stroke: 2px rgba(8, 12, 20, 0.96);
+    paint-order: stroke fill;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+  }
+  #safeGuide {
+    display: none; position: absolute;
+    top: 9.375%; bottom: 15.625%; left: 3%; right: 13.88%;
+    border: 2px dashed rgba(229, 168, 75, 0.8);
+    pointer-events: none; z-index: 18;
+  }
+  #safeGuide.show { display: block; }
+
+  .controls {
+    width: 100%; max-width: 1040px; background: rgba(12, 20, 34, 0.94);
+    border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .timeline-wrap { position: relative; width: 100%; height: 22px; display: flex; align-items: center; }
+  #scrubber { width: 100%; cursor: pointer; accent-color: var(--accent); }
+  .btn-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .btn-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  button {
+    background: #1a2438; color: var(--text); border: 1px solid #2b3c58; border-radius: 8px;
+    padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: #ffd285; color: #0e131a; min-width: 78px; }
+  button.active { background: rgba(229, 168, 75, 0.24); border-color: var(--accent); color: #ffd996; }
+  .beat-pills { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .beat-pills button { padding: 4px 8px; font-size: 11px; border-radius: 999px; }
+  .timecode { font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 700; color: #d6deef; min-width: 122px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="badge">RicksClip 3D Sinematik</span>
+    <div>
+      <div class="title">The Burglar Who Only Moved Furniture — Full 58.37s Zero-Cut Continuous</div>
+      <div class="sub">Framing &amp; Transisi Zero-Cut · Stickman 3D Bervolume · Tekstur &amp; Cahaya 3D Sinematik</div>
+    </div>
+  </div>
+  <div class="shot-pill" id="shotLabel">Shot 1 · Jendela & AC Malam</div>
+</header>
+
+<div class="stage-row">
+  <div class="phone-frame" id="glContainer">
+    <div class="frame-tag">FULL 58.37s · ZERO-CUT</div>
+    <canvas id="glCanvas"></canvas>
+    <div id="captionBox"></div>
+    <div id="safeGuide"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="timeline-wrap">
+    <input id="scrubber" type="range" min="0" max="58.37" step="0.01" value="0" />
+  </div>
+  <div class="btn-row">
+    <div class="btn-group">
+      <button id="btnPlay" class="primary">Play</button>
+      <button id="btnRestart">Ulang (R)</button>
+      <span class="timecode" id="timecode">00.00 / 58.37s</span>
+    </div>
+    <div class="beat-pills" id="beatPills">
+      <button data-seek="0.8">0.8s</button>
+      <button data-seek="4.5">4.5s</button>
+      <button data-seek="7.4">7.4s</button>
+      <button data-seek="11.5">11.5s</button>
+      <button data-seek="18.0">18.0s</button>
+      <button data-seek="28.5">28.5s</button>
+      <button data-seek="33.0">33.0s</button>
+      <button data-seek="36.5">36.5s</button>
+      <button data-seek="41.5">41.5s</button>
+      <button data-seek="45.5">45.5s</button>
+      <button data-seek="50.0">50.0s</button>
+      <button data-seek="53.8">53.8s</button>
+      <button data-seek="56.5">56.5s</button>
+    </div>
+    <div class="btn-group">
+      <button id="btnMute">Suara: ON</button>
+      <button id="btnSafeZone">Zona Aman 9:16</button>
+      <button id="btnOrbit">Free 3D Cam</button>
+    </div>
+  </div>
+</div>
+
+<audio id="refAudio" src="./assets/audio/ref_full.mp3" preload="auto"></audio>
+
+<script src="./three.min.js"></script>
+<script src="./char_physics.js"></script>
+<script src="./burglar_rooms.js"></script>
+<script src="./burglar_scene.js"></script>
+<script>
+(function () {
+  window.__errs = [];
+  window.addEventListener('error', (e) => window.__errs.push(String(e.message || e.error)));
+  window.addEventListener('unhandledrejection', (e) => window.__errs.push(String(e.reason)));
+
+  const params = new URLSearchParams(window.location.search);
+  const cleanMode = params.has('clean') || params.has('t');
+  if (cleanMode) document.body.classList.add('clean-mode');
+
+  const DURATION = 58.37;
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function lerp(a, b, u) { return a + (b - a) * u; }
+  function smoothstep(a, b, x) {
+    const u = clamp((x - a) / (b - a || 1), 0, 1);
+    return u * u * (3 - 2 * u);
+  }
+
+  const canvas = document.getElementById('glCanvas');
+  const glContainer = document.getElementById('glContainer');
+  const captionBox = document.getElementById('captionBox');
+  const shotLabel = document.getElementById('shotLabel');
+  const refAudio = document.getElementById('refAudio');
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 9 / 16, 0.15, 260);
+
+  // HalfFloat Cinematic Post-Processing (Bloom + ACES + Dynamic Night/Morning Grade + Vignette + 24fps Grain)
+  const rtOpts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat };
+  const rtScene = new THREE.WebGLRenderTarget(540, 960, rtOpts);
+  const rtBloomA = new THREE.WebGLRenderTarget(270, 480, rtOpts);
+  const rtBloomB = new THREE.WebGLRenderTarget(270, 480, rtOpts);
+
+  const quadScene = new THREE.Scene();
+  const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quadMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), null);
+  quadScene.add(quadMesh);
+
+  const matBright = new THREE.ShaderMaterial({
+    uniforms: { tIn: { value: null }, uThresh: { value: 0.94 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+    fragmentShader: /* glsl */ `
+      uniform sampler2D tIn; uniform float uThresh; varying vec2 vUv;
+      void main() {
+        vec3 c = max(texture2D(tIn, vUv).rgb, 0.0);
+        float l = max(c.r, max(c.g, c.b));
+        gl_FragColor = vec4(c * max(l - uThresh, 0.0) / max(l, 1e-4), 1.0);
+      }
+    `
+  });
+
+  const matBlur = new THREE.ShaderMaterial({
+    uniforms: { tIn: { value: null }, uStep: { value: new THREE.Vector2() } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+    fragmentShader: /* glsl */ `
+      uniform sampler2D tIn; uniform vec2 uStep; varying vec2 vUv;
+      void main() {
+        vec3 c = texture2D(tIn, vUv).rgb * 0.227027;
+        c += (texture2D(tIn, vUv + uStep * 1.3846).rgb + texture2D(tIn, vUv - uStep * 1.3846).rgb) * 0.316216;
+        c += (texture2D(tIn, vUv + uStep * 3.2307).rgb + texture2D(tIn, vUv - uStep * 3.2307).rgb) * 0.070270;
+        gl_FragColor = vec4(c, 1.0);
+      }
+    `
+  });
+
+  const matFinal = new THREE.ShaderMaterial({
+    uniforms: {
+      tScene: { value: rtScene.texture },
+      tBloom: { value: rtBloomA.texture },
+      uTime: { value: 0.0 },
+      uDay: { value: 0.0 },
+      uRes: { value: new THREE.Vector2(540, 960) }
+    },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+    fragmentShader: /* glsl */ `
+      uniform sampler2D tScene, tBloom;
+      uniform float uTime, uDay;
+      uniform vec2 uRes;
+      varying vec2 vUv;
+
+      vec3 aces(vec3 x) {
+        return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+      }
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      void main() {
+        vec2 chr = (vUv - 0.5) * vec2(0.0009, 0.0005);
+        vec3 c = vec3(
+          texture2D(tScene, vUv + chr).r,
+          texture2D(tScene, vUv).g,
+          texture2D(tScene, vUv - chr).b
+        );
+        c += texture2D(tBloom, vUv).rgb * mix(0.34, 0.22, uDay);
+
+        c = aces(max(c, 0.0) * mix(1.06, 1.02, uDay));
+        c = pow(c, vec3(1.0 / 2.15));
+
+        // Night: deep midnight blue shadows vs golden highlights | Morning: crisp warm daylight
+        float lum = dot(c, vec3(0.299, 0.587, 0.114));
+        vec3 nightCol = c * mix(vec3(1.0), vec3(1.08, 0.99, 0.86), 0.48 * lum);
+        nightCol = mix(nightCol, nightCol * vec3(0.76, 0.92, 1.18), (1.0 - lum) * 0.44);
+        vec3 dayCol = c * vec3(1.02, 1.01, 0.98);
+        c = mix(nightCol, dayCol, uDay);
+
+        vec2 d = vUv - 0.5;
+        c *= mix(mix(0.56, 0.80, uDay), 1.0, smoothstep(0.92, 0.28, length(d * vec2(1.0, 1.12))));
+
+        float t24 = floor(uTime * 24.0) * 0.23;
+        c += (hash21(vUv * uRes + t24) - 0.5) * 0.022;
+
+        gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+      }
+    `
+  });
+
+  function runPass(mat, target) {
+    quadMesh.material = mat;
+    renderer.setRenderTarget(target);
+    renderer.render(quadScene, quadCam);
+  }
+
+  let initialized = false;
+  function resize() {
+    const w = cleanMode ? 540 : (glContainer.clientWidth || 360);
+    const h = cleanMode ? 960 : (glContainer.clientHeight || 640);
+    const pr = cleanMode ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+    renderer.setPixelRatio(pr);
+    renderer.setSize(w, h, false);
+    const pw = Math.max(2, Math.floor(w * pr));
+    const ph = Math.max(2, Math.floor(h * pr));
+    rtScene.setSize(pw, ph);
+    rtBloomA.setSize(Math.max(2, Math.floor(pw * 0.5)), Math.max(2, Math.floor(ph * 0.5)));
+    rtBloomB.setSize(Math.max(2, Math.floor(pw * 0.5)), Math.max(2, Math.floor(ph * 0.5)));
+    matFinal.uniforms.uRes.value.set(pw, ph);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if (initialized) renderAt(currentTime);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const world = window.BURGLAR_RICKSCLIP.buildBurglarWorld(scene);
+
+  // Full 58.37s English Captions synced to ref_full.mp3
+  const captions = [
+    // 0.00 - 8.50 (Approved)
+    [0.05, 0.55, 'A man'],
+    [0.55, 1.15, 'snuck into a'],
+    [1.15, 1.65, "family's house"],
+    [1.65, 2.55, 'every night'],
+    [2.55, 3.10, 'and moved'],
+    [3.10, 3.85, 'every single thing'],
+    [3.85, 4.45, 'one inch'],
+    [4.45, 5.20, 'to the left.'],
+    [5.20, 6.00, 'The first night'],
+    [6.00, 6.75, 'nobody notices'],
+    [6.75, 7.25, 'because'],
+    [7.25, 7.90, 'who measures'],
+    [7.90, 8.50, 'their couch?'],
+    // 8.64 - 13.70
+    [8.64, 9.45, 'But by the end of the week,'],
+    [9.45, 9.95, 'the fridge'],
+    [9.95, 10.50, 'is blocking'],
+    [10.50, 11.15, 'the back door'],
+    [11.15, 11.75, 'and the dad'],
+    [11.75, 12.40, 'is pretty sure'],
+    [12.40, 13.05, "he's losing"],
+    [13.05, 13.70, 'his mind.'],
+    // 13.80 - 15.10
+    [13.80, 14.45, 'So, they call'],
+    [14.45, 15.10, 'the police.'],
+    // 15.12 - 21.15
+    [15.12, 15.72, 'The officer'],
+    [15.72, 16.22, 'looks at'],
+    [16.22, 16.78, 'the couch,'],
+    [16.78, 17.25, 'then at'],
+    [17.25, 17.80, 'the dad,'],
+    [17.80, 18.35, 'and goes,'],
+    [18.35, 19.35, '"So, someone broke in'],
+    [19.35, 20.35, 'to move your furniture'],
+    [20.35, 21.15, 'an inch?"'],
+    // 21.16 - 23.15
+    [21.16, 21.85, 'He laughs all'],
+    [21.85, 22.50, 'the way back'],
+    [22.50, 23.15, 'to his car.'],
+    // 23.16 - 30.40
+    [23.16, 24.05, 'They start locking'],
+    [24.05, 25.15, 'every door and window'],
+    [25.15, 25.80, 'at night,'],
+    [25.80, 26.70, 'but every morning'],
+    [26.70, 27.75, 'everything has still crept'],
+    [27.75, 28.55, 'a little further'],
+    [28.55, 29.55, 'until the bed is pressed'],
+    [29.55, 30.40, 'up against the wall.'],
+    // 30.44 - 34.75
+    [30.44, 31.15, 'At this point,'],
+    [31.15, 32.05, 'their daughter swears'],
+    [32.05, 32.95, 'she hears something'],
+    [32.95, 33.95, 'sliding across the floor'],
+    [33.95, 34.75, 'at 3:00 a.m.'],
+    // 34.80 - 38.90
+    [34.80, 35.65, 'So, the dad camps out'],
+    [35.65, 36.40, 'on the couch'],
+    [36.40, 37.30, 'with a baseball bat'],
+    [37.30, 38.05, 'ready to catch'],
+    [38.05, 38.90, "whoever's doing this."],
+    // 38.96 - 43.10
+    [38.96, 39.65, 'He wakes up'],
+    [39.65, 40.50, 'the next morning'],
+    [40.50, 41.35, 'and the couch is'],
+    [41.35, 42.25, '1 inch to the left'],
+    [42.25, 43.10, 'with him still on it.'],
+    // 43.12 - 47.75
+    [43.12, 44.05, 'By the end of the month,'],
+    [44.05, 44.95, 'the couch is halfway'],
+    [44.95, 45.95, 'across the living room'],
+    [45.95, 46.75, 'and the family'],
+    [46.75, 47.75, "can't take it anymore."],
+    // 47.80 - 50.80
+    [47.80, 48.60, 'They sell the house'],
+    [48.60, 49.55, 'for half what they paid'],
+    [49.55, 50.25, 'and the buyer'],
+    [50.25, 50.80, 'is him.'],
+    // 50.84 - 54.25
+    [50.84, 51.80, "You see, he'd sold them"],
+    [51.80, 52.45, 'that house'],
+    [52.45, 53.30, 'a year earlier'],
+    [53.30, 54.25, 'and kept one key.'],
+    // 54.28 - 58.37
+    [54.28, 55.05, 'So, all it took'],
+    [55.05, 55.80, 'was a month'],
+    [55.80, 56.75, 'of sliding furniture'],
+    [56.75, 57.55, 'to buy it back'],
+    [57.55, 58.37, 'at half the price.']
+  ];
+
+  function lerp3(out, a, b, u) {
+    out.set(lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u));
+  }
+  function bezier3(out, a, mid, b, u) {
+    const inv = 1 - u;
+    const w0 = inv * inv, w1 = 2 * inv * u, w2 = u * u;
+    out.set(
+      w0 * a[0] + w1 * mid[0] + w2 * b[0],
+      w0 * a[1] + w1 * mid[1] + w2 * b[1],
+      w0 * a[2] + w1 * mid[2] + w2 * b[2]
+    );
+  }
+
+  // 100% Zero-Cut Continuous Camera (0.00s .. 58.37s)
+  function getCameraPose(t) {
+    const pos = new THREE.Vector3();
+    const tgt = new THREE.Vector3();
+    let fov = 46;
+
+    if (t < 2.25) {
+      // Shot 1: Wide enough to show full 3D Stickman Burglar, stepping stones, AC unit, bush/pumpkin & night sky!
+      const u1 = smoothstep(0.0, 1.35, t);
+      const uIn = smoothstep(1.45, 2.25, t);
+      pos.set(
+        lerp(lerp(0.65, -0.10, u1), -0.95, uIn),
+        lerp(lerp(1.42, 1.98, u1), 2.28, uIn),
+        lerp(lerp(6.85, 5.25, u1), -0.55, uIn)
+      );
+      tgt.set(
+        lerp(lerp(0.15, -0.65, u1), -0.95, uIn),
+        lerp(lerp(1.22, 1.65, u1), 1.85, uIn),
+        lerp(lerp(0.65, 0.35, u1), -3.20, uIn)
+      );
+      fov = lerp(47, 48, uIn);
+      shotLabel.textContent = 'Shot 1 · Jendela & AC Malam';
+    } else if (t < 4.05) {
+      // Shot 2A: Red Couch on LEFT, full Burglar body cleanly framed
+      const u = smoothstep(2.25, 3.85, t);
+      pos.set(lerp(2.22, 2.28, u), lerp(1.38, 1.35, u), lerp(-0.20, -0.35, u));
+      tgt.set(lerp(1.85, 2.02, u), lerp(0.84, 0.80, u), -4.22);
+      fov = 48;
+      shotLabel.textContent = 'Shot 2A · Dorong Sofa Merah';
+    } else if (t < 5.20) {
+      // Shot 2B: Close-up Couch Leg + Yellow Ruler + Crouched Burglar
+      const u = smoothstep(4.05, 4.55, t);
+      pos.set(lerp(0.28, 0.22, u), lerp(1.18, 1.06, u), lerp(-0.05, -0.15, u));
+      tgt.set(lerp(0.04, -0.05, u), lerp(0.68, 0.56, u), -3.55);
+      fov = lerp(49, 48, u);
+      shotLabel.textContent = 'Shot 2B · Ukur 1 Inci (Penggaris)';
+    } else if (t < 8.45) {
+      // Shot 3: Morning Living Room (Dad on Red Couch & Cat)
+      const uZoom = smoothstep(7.65, 8.45, t);
+      pos.set(lerp(-0.22, -0.78, uZoom), lerp(1.36, 0.92, uZoom), lerp(-0.32, -1.65, uZoom));
+      tgt.set(lerp(-0.22, -0.88, uZoom), lerp(1.18, 0.62, uZoom), lerp(-4.55, -3.85, uZoom));
+      fov = lerp(58, 44, uZoom);
+      shotLabel.textContent = 'Shot 3 · Pagi (Ayah & Kucing)';
+    } else if (t < 9.15) {
+      // Whip-dolly LEFT through open Living Room archway (x=-4.6, z=-2.6) -> Kitchen
+      const u = smoothstep(8.45, 9.15, t);
+      bezier3(pos, [-0.78, 0.92, -1.65], [-5.71, 1.56, -4.15], [-6.20, 1.48, -0.45], u);
+      bezier3(tgt, [-0.88, 0.62, -3.85], [-5.80, 1.15, -3.40], [-7.40, 1.10, -3.60], u);
+      fov = lerp(44, 50, u);
+      shotLabel.textContent = 'Transisi · Masuk Dapur';
+    } else if (t < 14.90) {
+      // Kitchen framing: Dad on left by phone/counter, Fridge blocking back door on right
+      const u = smoothstep(9.15, 14.90, t);
+      lerp3(pos, [-6.20, 1.48, -0.45], [-6.60, 1.42, -0.75], u);
+      lerp3(tgt, [-7.40, 1.10, -3.60], [-7.70, 1.16, -3.75], u);
+      fov = lerp(50, 47, u);
+      shotLabel.textContent = 'Shot 4 · Dapur & Kulkas';
+    } else if (t < 15.55) {
+      // Whip-pan RIGHT cleanly through archway (x=-4.6, z=-2.6) back to Living Room
+      const u = smoothstep(14.90, 15.55, t);
+      bezier3(pos, [-6.60, 1.42, -0.75], [-6.07, 1.44, -4.65], [0.35, 1.38, -0.35], u);
+      bezier3(tgt, [-7.70, 1.16, -3.75], [-4.60, 1.25, -3.20], [-0.65, 1.05, -3.85], u);
+      fov = lerp(47, 48, u);
+      shotLabel.textContent = 'Transisi · Kembali ke Ruang Tamu';
+    } else if (t < 21.10) {
+      // Officer inspecting couch leg -> rising toward Dad near kitchen archway (both full-framed!)
+      if (t < 18.20) {
+        const u = smoothstep(15.55, 18.20, t);
+        lerp3(pos, [0.35, 1.38, -0.35], [-0.95, 1.42, -0.25], u);
+        lerp3(tgt, [-0.65, 1.05, -3.85], [-1.85, 1.02, -3.55], u);
+        fov = lerp(48, 56, u);
+      } else {
+        const u = smoothstep(18.20, 21.10, t);
+        lerp3(pos, [-0.95, 1.42, -0.25], [-1.35, 1.46, -0.25], u);
+        lerp3(tgt, [-1.85, 1.02, -3.55], [-2.10, 1.08, -3.50], u);
+        fov = 56;
+      }
+      shotLabel.textContent = 'Shot 5 · Polisi & Ayah';
+    } else if (t < 23.25) {
+      // Zero-Cut follow strictly inside foyer -> straight OUT center of open Red Door #27 (x=7.40) -> Cruiser
+      if (t < 21.85) {
+        const u = smoothstep(21.10, 21.85, t);
+        bezier3(pos, [-1.35, 1.46, -0.25], [3.20, 1.52, -2.35], [7.40, 1.54, -1.60], u);
+        lerp3(tgt, [-2.10, 1.08, -3.50], [7.40, 1.35, 0.50], u);
+        fov = lerp(56, 50, u);
+      } else if (t < 22.50) {
+        const u = smoothstep(21.85, 22.50, t);
+        lerp3(pos, [7.40, 1.54, -1.60], [7.40, 1.54, 2.60], u);
+        lerp3(tgt, [7.40, 1.35, 0.50], [10.20, 1.25, 4.40], u);
+        fov = 50;
+      } else {
+        const u = smoothstep(22.50, 23.25, t);
+        lerp3(pos, [7.40, 1.54, 2.60], [7.80, 1.72, 3.80], u);
+        lerp3(tgt, [10.20, 1.25, 4.40], [10.80, 1.15, 5.10], u);
+        fov = lerp(50, 50, u);
+      }
+      shotLabel.textContent = 'Shot 6 · Polisi ke Mobil Patroli';
+    } else if (t < 25.35) {
+      // Elevated front porch view onto Red Door #27 bolt/padlocks & Mom/Dad faces above porch railing
+      if (t < 24.45) {
+        const u = smoothstep(23.25, 24.45, t);
+        lerp3(pos, [7.80, 1.72, 3.80], [6.05, 1.58, 2.75], u);
+        lerp3(tgt, [10.80, 1.15, 5.10], [7.45, 1.25, 0.35], u);
+        fov = lerp(50, 48, u);
+      } else {
+        const u = smoothstep(24.45, 25.35, t);
+        lerp3(pos, [6.05, 1.58, 2.75], [0.80, 1.55, 2.80], u);
+        lerp3(tgt, [7.45, 1.25, 0.35], [0.20, 1.35, -0.20], u);
+        fov = lerp(48, 47, u);
+      }
+      shotLabel.textContent = 'Shot 7 · Kunci Pintu & Jendela';
+    } else if (t < 26.15) {
+      // Dolly inside through corridor (x=-2.8, z=-5.8) into Master Bedroom (x=-2.4, z=-8.6)
+      if (t < 25.75) {
+        const u = smoothstep(25.35, 25.75, t);
+        lerp3(pos, [0.80, 1.55, 2.80], [-2.80, 1.52, -5.80], u);
+        lerp3(tgt, [0.20, 1.35, -0.20], [-2.60, 1.28, -8.20], u);
+        fov = lerp(47, 48, u);
+      } else {
+        const u = smoothstep(25.75, 26.15, t);
+        lerp3(pos, [-2.80, 1.52, -5.80], [-1.80, 1.65, -6.20], u);
+        lerp3(tgt, [-2.60, 1.28, -8.20], [-3.20, 1.05, -8.60], u);
+        fov = lerp(48, 50, u);
+      }
+      shotLabel.textContent = 'Transisi · Menuju Kamar Utama';
+    } else if (t < 30.55) {
+      // Morning Master Bedroom: wooden bed sliding flush against left wall (x=-4.4)
+      const u = smoothstep(26.15, 30.55, t);
+      lerp3(pos, [-1.80, 1.65, -6.20], [-1.40, 1.58, -6.40], u);
+      lerp3(tgt, [-3.20, 1.05, -8.60], [-3.80, 0.98, -8.60], u);
+      fov = lerp(50, 46, u);
+      shotLabel.textContent = 'Shot 8 · Kamar Utama (Kasur Mepet)';
+    } else if (t < 31.30) {
+      // Lateral glide RIGHT across doorway (x=-0.35) into Daughter's 3:00 AM Bedroom (x=2.3, z=-8.4)
+      if (t < 30.92) {
+        const u = smoothstep(30.55, 30.92, t);
+        lerp3(pos, [-1.40, 1.58, -6.40], [-0.35, 1.48, -6.30], u);
+        lerp3(tgt, [-3.80, 0.98, -8.60], [1.20, 1.10, -8.40], u);
+        fov = lerp(46, 48, u);
+      } else {
+        const u = smoothstep(30.92, 31.30, t);
+        lerp3(pos, [-0.35, 1.48, -6.30], [1.10, 1.45, -6.20], u);
+        lerp3(tgt, [1.20, 1.10, -8.40], [2.30, 1.05, -8.40], u);
+        fov = 48;
+      }
+      shotLabel.textContent = 'Transisi · Kamar Anak 3:00 AM';
+    } else if (t < 34.70) {
+      // Peek Daughter & cyan Bunny Lamp -> sweep down to glowing hallway crack (z=-5.8)
+      if (t < 33.40) {
+        const u = smoothstep(31.30, 33.40, t);
+        lerp3(pos, [1.10, 1.45, -6.20], [1.45, 1.32, -6.65], u);
+        lerp3(tgt, [2.30, 1.05, -8.40], [2.30, 0.95, -8.40], u);
+        fov = lerp(48, 45, u);
+      } else {
+        const u = smoothstep(33.40, 34.70, t);
+        lerp3(pos, [1.45, 1.32, -6.65], [0.85, 0.55, -6.45], u);
+        lerp3(tgt, [2.30, 0.95, -8.40], [0.35, 0.25, -5.80], u);
+        fov = lerp(45, 50, u);
+      }
+      shotLabel.textContent = 'Shot 9 · Lampu Kelinci & Celah Pintu';
+    } else if (t < 35.30) {
+      // Glide out past Cat into Living Room
+      const u = smoothstep(34.70, 35.30, t);
+      lerp3(pos, [0.85, 0.55, -6.45], [1.85, 1.38, -1.25], u);
+      lerp3(tgt, [0.35, 0.25, -5.80], [0.25, 0.95, -4.10], u);
+      fov = lerp(50, 48, u);
+      shotLabel.textContent = 'Transisi · Keluar ke Ruang Tamu';
+    } else if (t < 39.20) {
+      // Night Living Room: Dad camping on couch w/ baseball bat + blue slippers below
+      const u = smoothstep(35.30, 39.20, t);
+      lerp3(pos, [1.85, 1.38, -1.25], [1.35, 1.32, -1.45], u);
+      lerp3(tgt, [0.25, 0.95, -4.10], [0.15, 0.85, -4.10], u);
+      fov = lerp(48, 46, u);
+      shotLabel.textContent = 'Shot 10 · Ayah Jaga Malam + Tongkat';
+    } else if (t < 43.10) {
+      // Dawn glide DOWN to close-up of couch leg shifting 1" left away from stationary slippers -> tilt up to shocked Dad
+      if (t < 40.20) {
+        const u = smoothstep(39.20, 40.20, t);
+        lerp3(pos, [1.35, 1.32, -1.45], [0.32, 0.42, -2.55], u);
+        lerp3(tgt, [0.15, 0.85, -4.10], [-0.18, 0.18, -3.65], u);
+        fov = lerp(46, 42, u);
+      } else if (t < 42.20) {
+        const u = smoothstep(40.20, 42.20, t);
+        lerp3(pos, [0.32, 0.42, -2.55], [0.18, 0.38, -2.50], u);
+        lerp3(tgt, [-0.18, 0.18, -3.65], [-0.26, 0.18, -3.65], u);
+        fov = 42;
+      } else {
+        const u = smoothstep(42.20, 43.10, t);
+        lerp3(pos, [0.18, 0.38, -2.50], [0.28, 1.28, -1.75], u);
+        lerp3(tgt, [-0.26, 0.18, -3.65], [-0.32, 1.05, -4.05], u);
+        fov = lerp(42, 45, u);
+      }
+      shotLabel.textContent = 'Shot 11 · Sandal Tetap, Sofa Geser 1 Inci';
+    } else if (t < 47.75) {
+      // Elevated wide crane strictly INSIDE Living Room (z <= -0.45!) showing couch mid-room & spaced family
+      if (t < 44.20) {
+        const u = smoothstep(43.10, 44.20, t);
+        lerp3(pos, [0.28, 1.28, -1.75], [2.45, 2.55, -0.45], u);
+        lerp3(tgt, [-0.32, 1.05, -4.05], [-1.55, 0.90, -3.55], u);
+        fov = lerp(45, 58, u);
+      } else {
+        const u = smoothstep(44.20, 47.75, t);
+        lerp3(pos, [2.45, 2.55, -0.45], [2.05, 2.45, -0.55], u);
+        lerp3(tgt, [-1.55, 0.90, -3.55], [-1.55, 0.90, -3.55], u);
+        fov = 58;
+      }
+      shotLabel.textContent = 'Shot 12 · Sofa di Tengah Ruangan';
+    } else if (t < 48.55) {
+      // Fly OUT cleanly onto sunny Front Lawn
+      const u = smoothstep(47.75, 48.55, t);
+      lerp3(pos, [2.05, 2.45, -0.55], [7.40, 2.15, 7.40], u);
+      lerp3(tgt, [-1.55, 0.90, -3.55], [5.80, 1.35, 2.60], u);
+      fov = lerp(58, 52, u);
+      shotLabel.textContent = 'Transisi · Terbang ke Halaman Depan';
+    } else if (t < 54.30) {
+      // Front Yard reveal: SOLD sign (4.65, 2.60) on LEFT + Buyer & Dad shaking hands (6.42..7.46, 3.25) clearly framed on RIGHT!
+      if (t < 51.80) {
+        const u = smoothstep(48.55, 51.80, t);
+        lerp3(pos, [7.40, 2.15, 7.40], [6.55, 1.48, 8.85], u);
+        lerp3(tgt, [5.80, 1.35, 2.60], [6.15, 1.15, 3.10], u);
+        fov = 55;
+      } else {
+        const u = smoothstep(51.80, 54.30, t);
+        lerp3(pos, [6.55, 1.48, 8.85], [6.30, 1.38, 4.95], u);
+        lerp3(tgt, [6.15, 1.15, 3.10], [6.28, 1.22, 3.35], u);
+        fov = lerp(55, 40, u);
+      }
+      shotLabel.textContent = t < 51.80 ? 'Shot 13 · Papan SOLD & Pembeli' : 'Shot 14 · Kunci Kuningan';
+    } else if (t < 55.35) {
+      // Smooth dolly BACK inside Living Room (x=0.85, z=-4.2)
+      const u = smoothstep(54.30, 55.35, t);
+      lerp3(pos, [6.30, 1.38, 4.95], [0.85, 1.55, -1.20], u);
+      lerp3(tgt, [6.28, 1.22, 3.35], [0.85, 1.05, -4.20], u);
+      fov = lerp(40, 48, u);
+      shotLabel.textContent = 'Transisi · Masuk ke Ruang Tamu';
+    } else {
+      // Final Hero Framing: Buyer-Burglar lounging happily on Red Couch w/ Orange Cat & SOLD outside
+      const u = smoothstep(55.35, 58.37, t);
+      lerp3(pos, [0.85, 1.55, -1.20], [0.55, 1.42, -1.05], u);
+      lerp3(tgt, [0.85, 1.05, -4.20], [0.85, 1.00, -4.20], u);
+      fov = lerp(48, 46, u);
+      shotLabel.textContent = 'Shot 15 · Ending (Santai di Sofa)';
+    }
+    return { pos, tgt, fov };
+  }
+
+  let playing = false;
+  let currentTime = 0.0;
+  let freeOrbit = false;
+  let muted = false;
+  let lastPerf = performance.now();
+
+  let orbitTarget = new THREE.Vector3(-0.2, 1.3, -3.5);
+  let orbitRadius = 4.5, orbitTheta = 0.2, orbitPhi = 1.3;
+  let dragging = false, lastX = 0, lastY = 0;
+
+  function syncOrbitFromCam() {
+    const p = getCameraPose(currentTime);
+    orbitTarget.copy(p.tgt);
+    const off = camera.position.clone().sub(orbitTarget);
+    orbitRadius = Math.max(1.2, off.length());
+    orbitTheta = Math.atan2(off.x, off.z);
+    orbitPhi = Math.acos(clamp(off.y / orbitRadius, -0.98, 0.98));
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!freeOrbit) { togglePlay(); return; }
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!freeOrbit || !dragging) return;
+    orbitTheta -= (e.clientX - lastX) * 0.008;
+    orbitPhi = clamp(orbitPhi - (e.clientY - lastY) * 0.008, 0.15, Math.PI * 0.48);
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('wheel', (e) => {
+    if (!freeOrbit) return;
+    e.preventDefault();
+    orbitRadius = clamp(orbitRadius + e.deltaY * 0.015, 1.5, 25);
+  }, { passive: false });
+
+  function renderAt(t) {
+    world.update(t);
+    const dayBlend = clamp(
+      smoothstep(5.15, 5.65, t) * (1.0 - smoothstep(23.0, 23.5, t)) +
+      smoothstep(25.9, 26.4, t) * (1.0 - smoothstep(30.25, 30.85, t)) +
+      smoothstep(38.95, 39.65, t),
+      0, 1
+    );
+
+    if (freeOrbit) {
+      camera.position.set(
+        orbitTarget.x + orbitRadius * Math.sin(orbitPhi) * Math.sin(orbitTheta),
+        orbitTarget.y + orbitRadius * Math.cos(orbitPhi),
+        orbitTarget.z + orbitRadius * Math.sin(orbitPhi) * Math.cos(orbitTheta)
+      );
+      camera.lookAt(orbitTarget);
+    } else {
+      const p = getCameraPose(t);
+      camera.position.copy(p.pos);
+      camera.lookAt(p.tgt);
+      camera.fov = p.fov;
+      camera.updateProjectionMatrix();
+    }
+
+    renderer.setRenderTarget(rtScene);
+    renderer.clear(true, true, true);
+    renderer.render(scene, camera);
+
+    matBright.uniforms.tIn.value = rtScene.texture;
+    runPass(matBright, rtBloomA);
+    for (let s = 1; s <= 2; s++) {
+      matBlur.uniforms.tIn.value = rtBloomA.texture;
+      matBlur.uniforms.uStep.value.set(s * 1.4 / rtBloomA.width, 0);
+      runPass(matBlur, rtBloomB);
+      matBlur.uniforms.tIn.value = rtBloomB.texture;
+      matBlur.uniforms.uStep.value.set(0, s * 1.4 / rtBloomA.height);
+      runPass(matBlur, rtBloomA);
+    }
+
+    matFinal.uniforms.uTime.value = t;
+    matFinal.uniforms.uDay.value = dayBlend;
+    runPass(matFinal, null);
+
+    // Sync caption text
+    let capText = '';
+    for (const [s0, s1, txt] of captions) {
+      if (t >= s0 && t < s1) { capText = txt; break; }
+    }
+    captionBox.textContent = capText;
+
+    document.getElementById('scrubber').value = t.toFixed(2);
+    document.getElementById('timecode').textContent = `${t.toFixed(2).padStart(5, '0')} / ${DURATION.toFixed(2)}s`;
+  }
+
+  const btnPlay = document.getElementById('btnPlay');
+  function togglePlay() {
+    playing = !playing;
+    btnPlay.textContent = playing ? 'Pause' : 'Play';
+    lastPerf = performance.now();
+    if (playing && !muted) {
+      refAudio.currentTime = clamp(currentTime, 0, DURATION - 0.05);
+      refAudio.play().catch(() => {});
+    } else {
+      refAudio.pause();
+    }
+  }
+  btnPlay.onclick = togglePlay;
+  document.getElementById('btnRestart').onclick = () => {
+    currentTime = 0;
+    refAudio.currentTime = 0;
+    renderAt(0);
+  };
+  document.querySelectorAll('#beatPills button[data-seek]').forEach((btn) => {
+    btn.onclick = () => window.MF.seek(parseFloat(btn.dataset.seek));
+  });
+  document.getElementById('btnMute').onclick = (e) => {
+    muted = !muted;
+    refAudio.muted = muted;
+    e.target.textContent = muted ? 'Suara: OFF' : 'Suara: ON';
+    if (muted) refAudio.pause();
+    else if (playing) { refAudio.currentTime = currentTime; refAudio.play().catch(() => {}); }
+  };
+  document.getElementById('btnSafeZone').onclick = (e) => {
+    document.getElementById('safeGuide').classList.toggle('show');
+    e.target.classList.toggle('active');
+  };
+  document.getElementById('btnOrbit').onclick = (e) => {
+    freeOrbit = !freeOrbit;
+    e.target.classList.toggle('active', freeOrbit);
+    if (freeOrbit) syncOrbitFromCam();
+    renderAt(currentTime);
+  };
+  document.getElementById('scrubber').addEventListener('input', (e) => {
+    playing = false; btnPlay.textContent = 'Play';
+    refAudio.pause();
+    currentTime = parseFloat(e.target.value);
+    renderAt(currentTime);
+  });
+
+  window.MF = {
+    W: 1080, H: 1920, RASIO: '9:16', DURATION, ready: false,
+    seek: (t) => {
+      playing = false;
+      btnPlay.textContent = 'Play';
+      refAudio.pause();
+      currentTime = clamp(t, 0, DURATION);
+      renderAt(currentTime);
+    }
+  };
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.05, Math.max(0, (now - lastPerf) / 1000));
+    lastPerf = now;
+    if (playing) {
+      if (!muted && !refAudio.paused && !isNaN(refAudio.currentTime)) {
+        currentTime = refAudio.currentTime;
+      } else {
+        currentTime += dt;
+      }
+      if (currentTime >= DURATION) {
+        currentTime = 0.0;
+        if (!muted) { refAudio.currentTime = 0.0; refAudio.play().catch(() => {}); }
+      }
+      renderAt(currentTime);
+    }
+  }
+
+  const startT = params.has('t') ? parseFloat(params.get('t')) || 0 : 0.0;
+  initialized = true;
+  currentTime = clamp(startT, 0, DURATION);
+  renderAt(currentTime);
+  window.MF.ready = true;
+  if (!cleanMode) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

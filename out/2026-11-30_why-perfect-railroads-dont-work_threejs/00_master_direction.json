@@ -1,0 +1,27 @@
+{
+  "episodeSlug": "2026-11-30_why-perfect-railroads-dont-work_threejs",
+  "topic": "Why Perfect Railroads Dont Work",
+  "durationSec": 12.0,
+  "previewRule": "12-second interactive Three.js + Live GLSL Painterly Shader preview FIRST",
+  "pipeline": "threejs-2.5d-painterly-hybrid",
+  "renderModeDefault": "painterly",
+  "referenceUrl": "https://youtube.com/shorts/7xS87iActkU?si=Xb3yu2Ufmn0XRfaf",
+  "canonicalTemplate": "out/2026-11-29_samurai-flying-thunder_threejs/",
+  "requiredFiles": [
+    "three.min.js",
+    "pp/CopyShader.js",
+    "pp/Pass.js",
+    "pp/ShaderPass.js",
+    "pp/RenderPass.js",
+    "pp/EffectComposer.js",
+    "painterly_shader.js",
+    "audio_data.js",
+    "textures_and_rig.js",
+    "sprites_2d.js",
+    "world_sets.js",
+    "timeline_director.js",
+    "capture_server.py",
+    "index.html"
+  ],
+  "beats": []
+}

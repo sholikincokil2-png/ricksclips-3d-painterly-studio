@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "gatesChecked": 15,
+  "failures": [],
+  "frameRange": [
+    1,
+    360
+  ],
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "engine": "CYCLES",
+  "device": "GPU",
+  "cameraXRange": [
+    -23.5,
+    2.2
+  ],
+  "totalCamTravelM": 354.9,
+  "lensRangeMm": 10.0,
+  "max3fStepM": 9.68,
+  "min1sTravelM": 0.167,
+  "cameraMaxJerk": 0.5099,
+  "earlyFaceHookOk": true,
+  "glareThreshold": 2.4,
+  "unpackedImages": [],
+  "vseAudioStrips": 1,
+  "staticCharacters": [],
+  "frozenFaces": [],
+  "faceSwitchesByChar": {
+    "Engineer": {
+      "distinct": 5,
+      "switches": 17
+    },
+    "BeamWorker": {
+      "distinct": 2,
+      "switches": 2
+    },
+    "RivalBoss": {
+      "distinct": 2,
+      "switches": 3
+    },
+    "CrewEng": {
+      "distinct": 2,
+      "switches": 2
+    }
+  },
+  "talkFramesSampled": 58,
+  "cameraWallCollisions": [],
+  "blockedLights": [],
+  "badSolidifyScales": [],
+  "eeveeOnlyNodes": [],
+  "characterFurnitureCollisions": [],
+  "offscreenAnchors": [],
+  "frustumChecks": {
+    "S1_Engineer": {
+      "ndc": [
+        0.251,
+        0.456,
+        4.08
+      ],
+      "inFrustum": true
+    },
+    "S1_Locomotive": {
+      "ndc": [
+        0.48,
+        0.533,
+        17.79
+      ],
+      "inFrustum": true
+    },
+    "S4_BeamWorker": {
+      "ndc": [
+        0.5,
+        0.53,
+        6.5
+      ],
+      "inFrustum": true
+    },
+    "S5A_RivalBoss": {
+      "ndc": [
+        0.649,
+        0.425,
+        6.58
+      ],
+      "inFrustum": true
+    },
+    "S5A_Banner": {
+      "ndc": [
+        0.487,
+        0.714,
+        5.82
+      ],
+      "inFrustum": true
+    },
+    "S5B_CrewEng": {
+      "ndc": [
+        0.5,
+        0.523,
+        7.44
+      ],
+      "inFrustum": true
+    }
+  }
+}

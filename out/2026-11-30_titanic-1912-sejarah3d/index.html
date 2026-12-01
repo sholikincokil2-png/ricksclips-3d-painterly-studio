@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Sejarah 3D Sinematik — Titanic 1912 (Uji Adegan 1 · 0-8 Detik, Tanpa Suara)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #050a12;
+    --panel: #0e1624;
+    --border: #203048;
+    --accent: #e5a84b;
+    --text: #eef3fa;
+    --muted: #8ea0ba;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top, #102038 0%, var(--bg) 70%);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 14px;
+    user-select: none;
+  }
+  body.clean-mode { background: #000; padding: 0; }
+  body.clean-mode header,
+  body.clean-mode .controls,
+  body.clean-mode .frame-tag { display: none !important; }
+  body.clean-mode .stage-row { padding: 0; width: 100vw; height: 100vh; }
+  body.clean-mode .phone-frame { max-height: none; height: 100vh; width: calc(100vh * 9 / 16); border: none; border-radius: 0; box-shadow: none; }
+
+  header {
+    width: 100%; max-width: 1040px; display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 7px 14px; background: rgba(14, 22, 36, 0.9);
+    border: 1px solid var(--border); border-radius: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .badge {
+    background: linear-gradient(135deg, #e5a84b, #b57424);
+    color: #0e131a; font-weight: 800; font-size: 11px; letter-spacing: 0.6px;
+    padding: 4px 9px; border-radius: 6px; text-transform: uppercase;
+  }
+  .title { font-size: 14px; font-weight: 700; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .shot-pill {
+    font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+    background: rgba(229, 168, 75, 0.16); border: 1px solid rgba(229, 168, 75, 0.45);
+    color: #ffd996; min-width: 180px; text-align: center;
+  }
+  .stage-row { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 0; width: 100%; }
+  .phone-frame {
+    position: relative; height: 100%; aspect-ratio: 9 / 16; max-height: 760px;
+    background: #040912; border-radius: 18px; overflow: hidden;
+    border: 2px solid #22324c; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+  }
+  .frame-tag {
+    position: absolute; top: 10px; left: 10px; z-index: 20;
+    background: rgba(8, 13, 22, 0.72); border: 1px solid rgba(255,255,255,0.16);
+    color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px;
+    border-radius: 6px; pointer-events: none;
+  }
+  #glCanvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+
+  /* Selubung gradien gelap tipis di belakang judul tipis serif (TANPA kotak/plakat!) */
+  #titleVeil {
+    position: absolute; left: -12%; top: 6%; width: 124%; height: 28%;
+    background: radial-gradient(ellipse 46% 44% at 40% 48%, rgba(3, 8, 16, 0.64), rgba(3, 8, 16, 0) 100%);
+    pointer-events: none; z-index: 8; opacity: 0;
+  }
+  /* Judul Tahun Besar Serif Tipis Elegan di Zona Aman Atas (aman dari tiang kanan!) */
+  #heroTitle {
+    position: absolute; left: 4%; right: 24%; top: 10.2%;
+    text-align: center; z-index: 12; pointer-events: none; opacity: 0;
+    font-family: 'Marcellus', Georgia, 'Times New Roman', serif;
+    font-weight: 400; color: #FFF4E2;
+    text-shadow: 0 3px 6px rgba(2, 6, 12, 0.96), 0 0 26px rgba(2, 6, 12, 0.88), 0 0 58px rgba(255, 194, 110, 0.25);
+  }
+  #heroTitle .year {
+    display: block; font-size: clamp(50px, 10.5vh, 100px); line-height: 0.94; letter-spacing: 0.08em;
+  }
+  #heroTitle .subname {
+    display: block; margin-top: 9px;
+    font-size: clamp(13px, 2.3vh, 22px); letter-spacing: 0.34em; color: #FFE6B5;
+    text-shadow: 0 2px 6px rgba(2, 6, 12, 0.98), 0 0 18px rgba(2, 6, 12, 0.92);
+  }
+  #pointerCallout { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
+  #safeGuide {
+    display: none; position: absolute;
+    top: 9.375%; bottom: 15.625%; left: 3%; right: 13.88%;
+    border: 2px dashed rgba(229, 168, 75, 0.8);
+    pointer-events: none; z-index: 18;
+  }
+  #safeGuide.show { display: block; }
+
+  .controls {
+    width: 100%; max-width: 1040px; background: rgba(14, 22, 36, 0.94);
+    border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .timeline-wrap { position: relative; width: 100%; height: 22px; display: flex; align-items: center; }
+  #scrubber { width: 100%; cursor: pointer; accent-color: var(--accent); }
+  .btn-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .btn-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  button {
+    background: #1a2438; color: var(--text); border: 1px solid #2b3c58; border-radius: 8px;
+    padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: #ffd285; color: #0e131a; min-width: 78px; }
+  button.active { background: rgba(229, 168, 75, 0.24); border-color: var(--accent); color: #ffd996; }
+  .timecode { font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 700; color: #d6deef; min-width: 112px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="badge">Sejarah 3D · Uji Adegan 1</span>
+    <div>
+      <div class="title">Kenapa Titanic Bisa Tenggelam? — Adegan 1 Pembuka (0–8 Detik, Tanpa Suara)</div>
+      <div class="sub">Lambung Lofting 3D Detail · Laut Shader · Kabut Bergulung 3 Lapis · Bloom & Grain Film</div>
+    </div>
+  </div>
+  <div class="shot-pill" id="shotLabel">1912 · Haluan ke Utuh</div>
+</header>
+
+<div class="stage-row">
+  <div class="phone-frame" id="glContainer">
+    <div class="frame-tag">UJI ADEGAN 1 · SEJARAH 3D (TANPA SUARA)</div>
+    <canvas id="glCanvas"></canvas>
+    <div id="titleVeil"></div>
+    <div id="heroTitle">
+      <span class="year">1912</span>
+      <span class="subname">RMS TITANIC</span>
+    </div>
+    <svg id="pointerCallout" viewBox="0 0 1080 1920" preserveAspectRatio="none"></svg>
+    <div id="safeGuide"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="timeline-wrap">
+    <input id="scrubber" type="range" min="0" max="8" step="0.01" value="0" />
+  </div>
+  <div class="btn-row">
+    <div class="btn-group">
+      <button id="btnPlay" class="primary">Pause</button>
+      <button id="btnRestart">Ulang (R)</button>
+      <span class="timecode" id="timecode">00.00 / 08.00s</span>
+      <button id="btnPotret0">0.75s</button>
+      <button id="btnPotret1">3.80s</button>
+      <button id="btnPotret2">7.40s</button>
+    </div>
+    <div class="btn-group">
+      <button id="btnXray">Preview Sinar-X</button>
+      <button id="btnSafeZone">Zona Aman 9:16</button>
+      <button id="btnOrbit">Free 3D Cam</button>
+    </div>
+  </div>
+</div>
+
+<script src="./three.min.js"></script>
+<script src="./titanic_world.js"></script>
+<script>
+(function () {
+  window.__errs = [];
+  window.addEventListener('error', (e) => window.__errs.push(String(e.message || e.error)));
+  window.addEventListener('unhandledrejection', (e) => window.__errs.push(String(e.reason)));
+
+  const params = new URLSearchParams(window.location.search);
+  const cleanMode = params.has('clean') || params.has('t');
+  if (cleanMode) document.body.classList.add('clean-mode');
+
+  const DURATION = 8.00;
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function lerp(a, b, u) { return a + (b - a) * u; }
+  function smoothstep(a, b, x) {
+    const u = clamp((x - a) / (b - a || 1), 0, 1);
+    return u * u * (3 - 2 * u);
+  }
+  function easeInOut(x) {
+    const u = clamp(x, 0, 1);
+    return u * u * (3 - 2 * u);
+  }
+
+  const canvas = document.getElementById('glCanvas');
+  const glContainer = document.getElementById('glContainer');
+  const titleVeil = document.getElementById('titleVeil');
+  const heroTitle = document.getElementById('heroTitle');
+  const yearEl = heroTitle.querySelector('.year');
+  const subEl = heroTitle.querySelector('.subname');
+  const pointerSvg = document.getElementById('pointerCallout');
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 9 / 16, 0.3, 450);
+
+  // =========================================================================
+  // HalfFloat Cinematic Post-Processing (Bloom + ACES + Teal/Warm + Vignette + Film Grain)
+  // Tanpa god-ray (kabut hanya kabut bergulung 3 lapis!)
+  // =========================================================================
+  const rtOpts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat };
+  const rtScene = new THREE.WebGLRenderTarget(540, 960, rtOpts);
+  const rtBloomA = new THREE.WebGLRenderTarget(270, 480, rtOpts);
+  const rtBloomB = new THREE.WebGLRenderTarget(270, 480, rtOpts);
+
+  const quadScene = new THREE.Scene();
+  const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quadGeo = new THREE.PlaneGeometry(2, 2);
+  const quadMesh = new THREE.Mesh(quadGeo, null);
+  quadScene.add(quadMesh);
+
+  const matBright = new THREE.ShaderMaterial({
+    uniforms: { tIn: { value: null }, uThresh: { value: 0.96 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+    fragmentShader: /* glsl */ `
+      uniform sampler2D tIn; uniform float uThresh; varying vec2 vUv;
+      void main() {
+        vec3 c = max(texture2D(tIn, vUv).rgb, 0.0);
+        float l = max(c.r, max(c.g, c.b));
+        gl_FragColor = vec4(c * max(l - uThresh, 0.0) / max(l, 1e-4), 1.0);
+      }
+    `
+  });
+
+  const matBlur = new THREE.ShaderMaterial({
+    uniforms: { tIn: { value: null }, uStep: { value: new THREE.Vector2() } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+    fragmentShader: /* glsl */ `
+      uniform sampler2D tIn; uniform vec2 uStep; varying vec2 vUv;
+      void main() {
+        vec3 c = texture2D(tIn, vUv).rgb * 0.227027;
+        c += (texture2D(tIn, vUv + uStep * 1.3846).rgb + texture2D(tIn, vUv - uStep * 1.3846).rgb) * 0.316216;
+        c += (texture2D(tIn, vUv + uStep * 3.2307).rgb + texture2D(tIn, vUv - uStep * 3.2307).rgb) * 0.070270;
+        gl_FragColor = vec4(c, 1.0);
+      }
+    `
+  });
+
+  const matFinal = new THREE.ShaderMaterial({
+    uniforms: {
+      tScene: { value: rtScene.texture },
+      tBloom: { value: rtBloomA.texture },
+      uTime: { value: 0.0 },
+      uRes: { value: new THREE.Vector2(540, 960) }
+    },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+    fragmentShader: /* glsl */ `
+      uniform sampler2D tScene, tBloom;
+      uniform float uTime;
+      uniform vec2 uRes;
+      varying vec2 vUv;
+
+      vec3 aces(vec3 x) {
+        return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+      }
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      void main() {
+        vec2 chr = (vUv - 0.5) * vec2(0.0010, 0.0006);
+        vec3 c = vec3(
+          texture2D(tScene, vUv + chr).r,
+          texture2D(tScene, vUv).g,
+          texture2D(tScene, vUv - chr).b
+        );
+        c += texture2D(tBloom, vUv).rgb * 0.34;
+
+        c = aces(max(c, 0.0) * 1.06);
+        c = pow(c, vec3(1.0 / 2.15));
+
+        // Deep midnight blue shadows vs warm golden cabin/porthole highlights
+        float lum = dot(c, vec3(0.299, 0.587, 0.114));
+        c *= mix(vec3(1.0), vec3(1.08, 0.99, 0.86), 0.50 * lum);
+        c = mix(c, c * vec3(0.78, 0.92, 1.16), (1.0 - lum) * 0.44);
+
+        // Cinema vignette
+        vec2 d = vUv - 0.5;
+        c *= mix(0.56, 1.0, smoothstep(0.92, 0.25, length(d * vec2(1.0, 1.12))));
+
+        // Fine 24fps film grain
+        float t24 = floor(uTime * 24.0) * 0.23;
+        float grain = (hash21(vUv * uRes + t24) - 0.5) * 0.026;
+        c += grain;
+
+        gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+      }
+    `
+  });
+
+  function runPass(mat, target) {
+    quadMesh.material = mat;
+    renderer.setRenderTarget(target);
+    renderer.render(quadScene, quadCam);
+  }
+
+  let initialized = false;
+  function resize() {
+    const w = cleanMode ? 540 : (glContainer.clientWidth || 360);
+    const h = cleanMode ? 960 : (glContainer.clientHeight || 640);
+    const pr = cleanMode ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+    renderer.setPixelRatio(pr);
+    renderer.setSize(w, h, false);
+    const pw = Math.max(2, Math.floor(w * pr));
+    const ph = Math.max(2, Math.floor(h * pr));
+    rtScene.setSize(pw, ph);
+    rtBloomA.setSize(Math.max(2, Math.floor(pw * 0.5)), Math.max(2, Math.floor(ph * 0.5)));
+    rtBloomB.setSize(Math.max(2, Math.floor(pw * 0.5)), Math.max(2, Math.floor(ph * 0.5)));
+    matFinal.uniforms.uRes.value.set(pw, ph);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if (initialized) renderAt(currentTime);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const titanicWorld = window.TITANIC_WORLD.buildTitanicScene(scene);
+
+  // One smooth slow continuous camera trajectory (low bow water-skim -> oblique slow crane reveal of full ship + iceberg)
+  const camPath = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(34.5, 2.3, 11.5),   // t=0.0s: rendah dekat haluan menembus kabut (bebas bongkah es di pinggir)
+    new THREE.Vector3(38.0, 5.4, 17.5),   // t=2.2s: meluncur pelan melewati jangkar & dek depan
+    new THREE.Vector3(44.5, 12.2, 26.5),  // t=4.4s: naik pelan melihat 4 cerobong & 20 sekoci
+    new THREE.Vector3(66.0, 32.5, 68.0)   // t=8.0s: serong tinggi menampilkan kapal 269m UTUH + gunung es utuh di 9:16!
+  ]);
+  const tgtPath = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(11.5, 3.8, 0.0),
+    new THREE.Vector3(4.5, 4.0, 0.0),
+    new THREE.Vector3(0.5, 3.8, 0.0),
+    new THREE.Vector3(11.0, 2.2, -1.5)
+  ]);
+
+  let playing = !cleanMode;
+  let currentTime = 0.0;
+  let xrayPreview = false;
+  let freeOrbit = false;
+  let lastPerf = performance.now();
+
+  let orbitTarget = new THREE.Vector3(0, 3.4, 0);
+  let orbitRadius = 48, orbitTheta = 0.9, orbitPhi = 1.2;
+  let dragging = false, lastX = 0, lastY = 0;
+
+  function syncOrbitFromCam() {
+    orbitTarget.copy(tgtPath.getPoint(clamp(currentTime / DURATION, 0, 1)));
+    const off = camera.position.clone().sub(orbitTarget);
+    orbitRadius = Math.max(4, off.length());
+    orbitTheta = Math.atan2(off.x, off.z);
+    orbitPhi = Math.acos(clamp(off.y / orbitRadius, -0.98, 0.98));
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!freeOrbit) { togglePlay(); return; }
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!freeOrbit || !dragging) return;
+    orbitTheta -= (e.clientX - lastX) * 0.008;
+    orbitPhi = clamp(orbitPhi - (e.clientY - lastY) * 0.008, 0.15, Math.PI * 0.48);
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('wheel', (e) => {
+    if (!freeOrbit) return;
+    e.preventDefault();
+    orbitRadius = clamp(orbitRadius + e.deltaY * 0.04, 8, 120);
+  }, { passive: false });
+
+  const projVec = new THREE.Vector3();
+  function updateLabels(t) {
+    // 1. Serif Thin Title "1912 / RMS TITANIC" (0.15s -> 3.45s) in safe top zone
+    const titleIn = smoothstep(0.10, 0.75, t);
+    const titleOut = 1.0 - smoothstep(2.75, 3.45, t);
+    const titleVis = titleIn * titleOut;
+    titleVeil.style.opacity = titleVis.toFixed(3);
+    heroTitle.style.opacity = titleVis.toFixed(3);
+    const blurPx = (1.0 - titleIn) * 6.0 + smoothstep(2.75, 3.45, t) * 5.0;
+    heroTitle.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
+    yearEl.style.letterSpacing = `${lerp(0.22, 0.08, titleIn).toFixed(3)}em`;
+    subEl.style.opacity = smoothstep(0.22, 0.68, t).toFixed(2);
+
+    // 2. Glowing Dot + Fine Line Callout (NO boxes!) inside 9:16 Safe Zone
+    let html = '';
+    const lb1 = smoothstep(3.1, 3.7, t) * (1.0 - smoothstep(5.4, 5.9, t));
+    if (lb1 > 0.02) {
+      projVec.set(2.2, 9.2, 0.0).project(camera);
+      const px = clamp((projVec.x + 1) * 0.5 * 1080, 180, 760);
+      const py = clamp((1 - projVec.y) * 0.5 * 1920, 380, 1420);
+      const tx = Math.max(90, px - 240);
+      const ty = py - 155;
+      html += `
+        <g data-label="funnels" opacity="${lb1.toFixed(2)}">
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="15" fill="#FFD28A" fill-opacity="0.34" />
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="#FFF7EA" />
+          <polyline points="${px.toFixed(1)},${py.toFixed(1)} ${(px - 48).toFixed(1)},${ty.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}"
+            fill="none" stroke="#FFD28A" stroke-width="3" />
+          <text x="${tx.toFixed(1)}" y="${(ty - 14).toFixed(1)}" fill="#FFF4E2"
+            font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="38"
+            style="paint-order:stroke;stroke:rgba(4,9,18,0.9);stroke-width:8px;">4 CEROBONG · 269 M</text>
+        </g>`;
+    }
+
+    const lb2 = smoothstep(6.0, 6.6, t);
+    if (lb2 > 0.02) {
+      projVec.set(35.5, 4.8, -2.5).project(camera);
+      const px = clamp((projVec.x + 1) * 0.5 * 1080, 140, 880);
+      const py = clamp((1 - projVec.y) * 0.5 * 1920, 340, 1260);
+      const textLeftX = clamp(px - 420, 110, 420);
+      const lineEndX = Math.min(860, textLeftX + 460);
+      const ty = Math.min(1440, py + 220);
+      html += `
+        <g data-label="iceberg" opacity="${lb2.toFixed(2)}">
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="15" fill="#9FD2FF" fill-opacity="0.38" />
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="#FFFFFF" />
+          <polyline points="${px.toFixed(1)},${py.toFixed(1)} ${lineEndX.toFixed(1)},${ty.toFixed(1)} ${textLeftX.toFixed(1)},${ty.toFixed(1)}"
+            fill="none" stroke="#9FD2FF" stroke-width="3" />
+          <text x="${textLeftX.toFixed(1)}" y="${(ty + 42).toFixed(1)}" fill="#E4F3FF"
+            font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="34"
+            style="paint-order:stroke;stroke:rgba(4,9,18,0.92);stroke-width:8px;">GUNUNG ES · 14 APRIL 1912</text>
+        </g>`;
+    }
+    pointerSvg.innerHTML = html;
+  }
+
+  function renderAt(t) {
+    const u = easeInOut(clamp(t / DURATION, 0, 1));
+    titanicWorld.update(t, xrayPreview ? 1.0 : 0.0);
+
+    if (freeOrbit) {
+      camera.position.set(
+        orbitTarget.x + orbitRadius * Math.sin(orbitPhi) * Math.sin(orbitTheta),
+        orbitTarget.y + orbitRadius * Math.cos(orbitPhi),
+        orbitTarget.z + orbitRadius * Math.sin(orbitPhi) * Math.cos(orbitTheta)
+      );
+      camera.lookAt(orbitTarget);
+    } else {
+      camera.position.copy(camPath.getPoint(u));
+      const look = tgtPath.getPoint(u);
+      camera.lookAt(look);
+      camera.fov = lerp(40.0, 55.0, u);
+      camera.updateProjectionMatrix();
+    }
+
+    // 1. Render scene to HalfFloat RT
+    renderer.setRenderTarget(rtScene);
+    renderer.clear(true, true, true);
+    renderer.render(scene, camera);
+
+    // 2. Highlight pass + 2-pass Bloom
+    matBright.uniforms.tIn.value = rtScene.texture;
+    runPass(matBright, rtBloomA);
+    for (let s = 1; s <= 2; s++) {
+      matBlur.uniforms.tIn.value = rtBloomA.texture;
+      matBlur.uniforms.uStep.value.set(s * 1.4 / rtBloomA.width, 0);
+      runPass(matBlur, rtBloomB);
+      matBlur.uniforms.tIn.value = rtBloomB.texture;
+      matBlur.uniforms.uStep.value.set(0, s * 1.4 / rtBloomA.height);
+      runPass(matBlur, rtBloomA);
+    }
+
+    // 3. Final ACES + Teal/Warm grade + Vignette + Film Grain -> Screen
+    matFinal.uniforms.uTime.value = t;
+    runPass(matFinal, null);
+
+    updateLabels(t);
+    document.getElementById('scrubber').value = t.toFixed(2);
+    document.getElementById('timecode').textContent = `${t.toFixed(2).padStart(5, '0')} / ${DURATION.toFixed(2)}s`;
+  }
+
+  const btnPlay = document.getElementById('btnPlay');
+  function togglePlay() {
+    playing = !playing;
+    btnPlay.textContent = playing ? 'Pause' : 'Play';
+    lastPerf = performance.now();
+  }
+  btnPlay.onclick = togglePlay;
+  document.getElementById('btnRestart').onclick = () => { currentTime = 0; renderAt(0); };
+  document.getElementById('btnPotret0').onclick = () => window.MF.seek(0.75);
+  document.getElementById('btnPotret1').onclick = () => window.MF.seek(3.80);
+  document.getElementById('btnPotret2').onclick = () => window.MF.seek(7.40);
+  document.getElementById('btnXray').onclick = (e) => {
+    xrayPreview = !xrayPreview;
+    e.target.classList.toggle('active', xrayPreview);
+    renderAt(currentTime);
+  };
+  document.getElementById('btnSafeZone').onclick = (e) => {
+    document.getElementById('safeGuide').classList.toggle('show');
+    e.target.classList.toggle('active');
+  };
+  document.getElementById('btnOrbit').onclick = (e) => {
+    freeOrbit = !freeOrbit;
+    e.target.classList.toggle('active', freeOrbit);
+    if (freeOrbit) syncOrbitFromCam();
+    renderAt(currentTime);
+  };
+  document.getElementById('scrubber').addEventListener('input', (e) => {
+    playing = false; btnPlay.textContent = 'Play';
+    currentTime = parseFloat(e.target.value);
+    renderAt(currentTime);
+  });
+
+  window.MF = {
+    W: 1080, H: 1920, RASIO: '9:16', DURATION, ready: false,
+    seek: (t) => {
+      playing = false;
+      btnPlay.textContent = 'Play';
+      currentTime = clamp(t, 0, DURATION);
+      renderAt(currentTime);
+    }
+  };
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.05, Math.max(0, (now - lastPerf) / 1000));
+    lastPerf = now;
+    if (playing) {
+      currentTime += dt;
+      if (currentTime >= DURATION) currentTime = 0.0;
+      renderAt(currentTime);
+    }
+  }
+
+  const startT = params.has('t') ? parseFloat(params.get('t')) || 0 : 0.0;
+  initialized = true;
+  currentTime = clamp(startT, 0, DURATION);
+  renderAt(currentTime);
+  window.MF.ready = true;
+  if (!cleanMode) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
